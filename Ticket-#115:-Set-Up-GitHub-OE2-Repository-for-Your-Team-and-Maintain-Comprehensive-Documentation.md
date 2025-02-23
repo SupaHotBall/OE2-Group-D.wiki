@@ -1,10 +1,10 @@
 ### Task
 
-• Create a GitHub repository for OE2.
-• Document all tasks, steps, challenges, and external resources.
-• Link related tickets to the documentation.
-• Use one wiki page per ticket for organized documentation.
-• Embed or reference wiki pages in relevant ticket correspondence.
+* Create a GitHub repository for OE2.
+* Document all tasks, steps, challenges, and external resources.
+* Link related tickets to the documentation.
+* Use one wiki page per ticket for organized documentation.
+* Embed or reference wiki pages in relevant ticket correspondence.
 
 ### Steps Taken
 
