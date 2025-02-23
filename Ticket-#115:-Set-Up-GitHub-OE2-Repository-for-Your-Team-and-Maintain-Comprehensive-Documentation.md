@@ -20,6 +20,8 @@ Images and text
 
 Text
 
+***
+
 ### External Resources
 
 Text
