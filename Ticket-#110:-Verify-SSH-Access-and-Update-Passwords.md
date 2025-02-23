@@ -5,6 +5,8 @@
 * Secure password storage implemented.
 * (Optional) Set up a self-hosted password manager (e.g., Bitwarden).
 
+***
+
 ### Steps Taken
 
 ### Management Server: 13.75.179.27
@@ -38,9 +40,15 @@
 - using `passwd` to change the backup server password
 - ![image](https://github.com/user-attachments/assets/f26c53e1-7052-4dc4-86ba-2a52b6eb1949)
 
+***
+
 ### Challenges
 N/A
 
+***
+
 ###  External Resources
 N/A
+
+***
 
