@@ -1,7 +1,3 @@
-`-__-`
-
-# #110: Verify SSH Access and Update Passwords
-
 ## Management Server: 13.75.179.27
 ![image](https://github.com/user-attachments/assets/c6ad7973-9ab5-43f4-8f2a-959f2b23c7e9)
 ![image](https://github.com/user-attachments/assets/40de0416-2da4-4b5d-89f6-05ebef943d0e)
