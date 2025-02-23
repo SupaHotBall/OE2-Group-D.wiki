@@ -34,13 +34,13 @@ Reference wiki page in ticket
 
 ### Challenges
 
-Text
+N/A
 
 ***
 
 ### External Resources
 
-Text
+N/A
 
 ***
 
