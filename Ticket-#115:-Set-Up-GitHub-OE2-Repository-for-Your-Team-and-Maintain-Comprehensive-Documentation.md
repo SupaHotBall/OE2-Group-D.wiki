@@ -22,7 +22,13 @@ Link related ticket to the documentation
 
 ![image](https://github.com/user-attachments/assets/5184e0d8-4ce3-4997-925a-05e84d846a08)
 
-![image](https://github.com/user-attachments/assets/d8c3f084-ed45-4ccc-9c14-341798e7be51)
+Created separate wiki pages for individual tickets
+
+![image](https://github.com/user-attachments/assets/c3970645-3a8f-4de8-bbaa-d0f937bbda95)
+
+Reference wiki page in ticket
+
+![image](https://github.com/user-attachments/assets/fc66d704-f1d5-40a3-9e4a-0607dc70a346)
 
 ***
 
@@ -43,4 +49,6 @@ Text
 https://rt.dataraster.com/Ticket/Display.html?id=115
 
 ***
+
+
 
