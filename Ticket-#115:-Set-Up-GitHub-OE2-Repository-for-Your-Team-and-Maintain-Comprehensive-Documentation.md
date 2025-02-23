@@ -10,6 +10,13 @@
 
 ### Steps Taken
 
+Created a new repository on GitHub for OE2
+
+![image](https://github.com/user-attachments/assets/63362dfb-e6a2-4d9f-a72d-0c86cf703841)
+
+
+
+
 Images and text
 
 ***
