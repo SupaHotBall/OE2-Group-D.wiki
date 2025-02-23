@@ -6,9 +6,7 @@
 * Use one wiki page per ticket for organized documentation.
 * Embed or reference wiki pages in relevant ticket correspondence.
 
-
 ***
-
 
 ### Steps Taken
 
@@ -26,7 +24,11 @@ Text
 
 Text
 
+***
+
 ### Ticket Reference
 
 https://rt.dataraster.com/Ticket/Display.html?id=115
+
+***
 
