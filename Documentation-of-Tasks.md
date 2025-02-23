@@ -4,6 +4,9 @@
 
 ## Management Server: 13.75.179.27
 ![image](https://github.com/user-attachments/assets/40de0416-2da4-4b5d-89f6-05ebef943d0e)
+CM: passwd
+
+## 
 
 
 
