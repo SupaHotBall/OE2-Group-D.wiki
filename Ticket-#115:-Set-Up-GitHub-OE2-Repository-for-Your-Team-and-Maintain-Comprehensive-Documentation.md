@@ -14,6 +14,10 @@ Created a new repository on GitHub for OE2
 
 ![image](https://github.com/user-attachments/assets/63362dfb-e6a2-4d9f-a72d-0c86cf703841)
 
+Adding areas for documentation of tasks, steps, challenges and external resources
+
+![image](https://github.com/user-attachments/assets/057025a8-be8b-4673-bef2-36eb804d8d3e)
+
 
 
 
