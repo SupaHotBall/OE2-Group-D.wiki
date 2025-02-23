@@ -18,8 +18,11 @@ Adding areas for documentation of tasks, steps, challenges and external resource
 
 ![image](https://github.com/user-attachments/assets/057025a8-be8b-4673-bef2-36eb804d8d3e)
 
+Link related ticket to the documentation
 
+![image](https://github.com/user-attachments/assets/5184e0d8-4ce3-4997-925a-05e84d846a08)
 
+![image](https://github.com/user-attachments/assets/d8c3f084-ed45-4ccc-9c14-341798e7be51)
 
 Images and text
 
