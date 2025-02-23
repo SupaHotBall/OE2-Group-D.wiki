@@ -1,3 +1,12 @@
+# Task
+
+* SSH access confirmed and documented.
+* Default passwords updated on all servers.
+* Secure password storage implemented.
+* (Optional) Set up a self-hosted password manager (e.g., Bitwarden).
+
+# Steps Taken
+
 ## Management Server: 13.75.179.27
 
 - Login as a Management Server
