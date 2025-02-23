@@ -1,6 +1,11 @@
 ## Management Server: 13.75.179.27
 ![image](https://github.com/user-attachments/assets/c6ad7973-9ab5-43f4-8f2a-959f2b23c7e9)
+
+
+- Login as a management server
 ![image](https://github.com/user-attachments/assets/40de0416-2da4-4b5d-89f6-05ebef943d0e)
+
+- using `passwd` to change the management server password
 
 CM: passwd
 
@@ -21,4 +26,11 @@ CM: passwd
 ![image](https://github.com/user-attachments/assets/f26c53e1-7052-4dc4-86ba-2a52b6eb1949)
 
 CM: passwd
+
+
+# Challenges
+N/A
+
+# External Resources
+N/A
 
