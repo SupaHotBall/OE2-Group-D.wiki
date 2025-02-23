@@ -14,6 +14,8 @@
 
 Images and text
 
+***
+
 ### Challenges
 
 Text
