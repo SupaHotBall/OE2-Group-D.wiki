@@ -1,6 +1,10 @@
 `-__-`
 
-### #110: Verify SSH Access and Update Passwords
+# #110: Verify SSH Access and Update Passwords
+
+
+***
+
 
 - Logging in and changing the passwords of all our servers:
 
