@@ -24,8 +24,6 @@ Link related ticket to the documentation
 
 ![image](https://github.com/user-attachments/assets/d8c3f084-ed45-4ccc-9c14-341798e7be51)
 
-Images and text
-
 ***
 
 ### Challenges
