@@ -20,7 +20,7 @@ Adding areas for documentation of tasks, steps, challenges and external resource
 
 Link related ticket to the documentation
 
-![image](https://github.com/user-attachments/assets/5184e0d8-4ce3-4997-925a-05e84d846a08)
+![image](https://github.com/user-attachments/assets/e24fd150-0dab-4ddc-b5de-63a3dcaa2df2)
 
 Created separate wiki pages for individual tickets
 
