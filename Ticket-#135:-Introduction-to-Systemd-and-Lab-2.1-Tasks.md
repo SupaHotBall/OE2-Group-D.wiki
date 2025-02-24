@@ -16,6 +16,25 @@ Running command `systemctl list-unit-files --type=target`
 
 ![image](https://github.com/user-attachments/assets/75915f8e-9161-4f68-924e-b8f06a406b15)
 
+Creating the shell script hello.sh using the code below
+
+```bash
+
+#!/bin/bash
+while $(sleep 30);
+do
+    echo "Hello, systemd world"
+done
+
+```
+
+![image](https://github.com/user-attachments/assets/5f85fa47-aaad-4594-a1ef-fc522d611b58)
+
+Make the file executable using the command `sudo chmod +x ~/hello.sh`
+
+![image](https://github.com/user-attachments/assets/b40f0c8a-a196-42e1-a044-77b93a1f1027)
+
+
 ***
 
 ### Challenges
