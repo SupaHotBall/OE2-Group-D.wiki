@@ -1,5 +1,19 @@
-Welcome to the OE2-Group-D wiki!
+### Task 
 
+***
 
+### Steps Taken
 
-### COOL
+***
+
+### Challenges
+
+***
+
+### External Resources
+
+***
+
+### Ticket Reference 
+
+***
