@@ -59,11 +59,19 @@ Starting the service using the command `systemctl start hello.service`
 
 ![image](https://github.com/user-attachments/assets/0df27930-7b70-4f1f-8e5a-fa44824e75d9)
 
+Check the service is running using the command `systemctl status hello.service`
 
+![image](https://github.com/user-attachments/assets/d104d210-56fe-46ab-9de0-374377a917b8)
+
+See the logged output using the command `journalctl -u hello -e`
+
+![image](https://github.com/user-attachments/assets/3979f228-5e27-47c1-95a1-9aa225eabfbe)
 
 ***
 
 ### Challenges
+
+The service failed to start initially because the execute 
 
 ***
 
