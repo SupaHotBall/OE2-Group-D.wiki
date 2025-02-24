@@ -71,14 +71,18 @@ See the logged output using the command `journalctl -u hello -e`
 
 ### Challenges
 
-The service failed to start initially because the execute 
+The service failed to start initially because the execstart line in the hello.service file had the incorrect path. After changing to the correct path, the service started.
 
 ***
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=135
 
 ***
