@@ -34,6 +34,22 @@ Make the file executable using the command `sudo chmod +x ~/hello.sh`
 
 ![image](https://github.com/user-attachments/assets/b40f0c8a-a196-42e1-a044-77b93a1f1027)
 
+Create unit file named hello.service in /etc/systemd/system using the code below
+
+```bash
+
+[Unit]
+Description=Hello world service
+After=systemd-user-sessions.service
+
+[Service]
+SyslogIdentifier=HelloWorldService
+Type=simple
+ExecStart=/home/$(whoami)/hello.sh
+
+```
+
+![image](https://github.com/user-attachments/assets/f7800c00-9241-48f2-a79b-a1105f8d1dc1)
 
 ***
 
