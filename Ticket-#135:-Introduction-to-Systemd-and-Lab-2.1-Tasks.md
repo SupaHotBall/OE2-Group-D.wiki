@@ -51,6 +51,16 @@ ExecStart=/home/$(whoami)/hello.sh
 
 ![image](https://github.com/user-attachments/assets/f7800c00-9241-48f2-a79b-a1105f8d1dc1)
 
+Verifying that systemd recognizes the unit which was created, using the command `systemctl list-unit-files | grep hello.service`
+
+![image](https://github.com/user-attachments/assets/7adf4f7d-31d6-4624-95fa-c3fce16a15bc)
+
+Starting the service using the command `systemctl start hello.service`
+
+![image](https://github.com/user-attachments/assets/0df27930-7b70-4f1f-8e5a-fa44824e75d9)
+
+
+
 ***
 
 ### Challenges
