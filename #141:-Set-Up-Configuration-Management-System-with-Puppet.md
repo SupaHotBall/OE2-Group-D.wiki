@@ -1,9 +1,9 @@
 ### Task 
 
-* Set Up Puppet Master:
+* Set Up Puppet Master.
 * Configure the management server as the Puppet master.
 * Install and configure Puppet server software.
-* Set Up Puppet Agents:
+* Set Up Puppet Agents.
 * Configure the other three servers as Puppet agents.
 * Install Puppet agent software on each server.
 * Ensure agents can communicate with the Puppet master.
