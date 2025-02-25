@@ -14,6 +14,10 @@
 
 ### Steps Taken
 
+Update all servers using `sudo apt update && sudo apt upgrade`
+
+![image](https://github.com/user-attachments/assets/7922c861-35d2-43a5-9efd-abb429935bc5)
+
 ***
 
 ### Challenges
