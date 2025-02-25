@@ -22,6 +22,10 @@
 ![image](https://github.com/user-attachments/assets/30fc3b22-900f-4323-8404-e1a2aed96200)
 
 
+## Ping from db to mgmt server
+![image](https://github.com/user-attachments/assets/e60e07c8-443e-46e3-a58c-c278f532b97e)
+
+
 ***
 
 ### Challenges
