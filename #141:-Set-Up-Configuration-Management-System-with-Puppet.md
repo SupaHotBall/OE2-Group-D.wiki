@@ -18,6 +18,18 @@ Update all servers using `sudo apt update && sudo apt upgrade`
 
 ![image](https://github.com/user-attachments/assets/7922c861-35d2-43a5-9efd-abb429935bc5)
 
+Adding host entries to /etc/hosts on all servers
+
+![image](https://github.com/user-attachments/assets/d64814d1-227d-471c-8540-5f8fb95469bb)
+
+![image](https://github.com/user-attachments/assets/5dcbba8b-7be9-4acb-9970-b6e2bcb1d0cd)
+
+![image](https://github.com/user-attachments/assets/ac8fbbfa-93c4-4ca3-8890-61230556f438)
+
+
+
+
+
 ***
 
 ### Challenges
