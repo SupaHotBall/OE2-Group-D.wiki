@@ -52,9 +52,19 @@ Add Puppet repo on the management server using the following code
 
 ![image](https://github.com/user-attachments/assets/6907664e-ac57-4fbd-9227-d9827fd5d69d)
 
-Install the Puppet server package `sudo apt install puppetserver -y`
+Install the Puppet server package 
+
+`sudo apt install puppetserver -y`
 
 ![image](https://github.com/user-attachments/assets/b24680ba-c99d-4d3c-bd47-9eda8df0241c)
+
+Configure the Puppet server by editing the puppet configuration file which can be found at /etc/puppetlabs/puppet/puppet.conf 
+
+![image](https://github.com/user-attachments/assets/d35df872-a584-40e2-8bb4-92d3959d3bef)
+
+Create the file site.pp in the manifests directory which is located at /etc/puppetlabs/code/environments/production/manifests/
+
+![image](https://github.com/user-attachments/assets/bcfc3759-ea99-4198-aca2-dc6c28b50e8b)
 
 ***
 
