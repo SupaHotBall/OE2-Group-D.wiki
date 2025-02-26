@@ -66,6 +66,24 @@ Create the file site.pp in the manifests directory which is located at /etc/pupp
 
 ![image](https://github.com/user-attachments/assets/bcfc3759-ea99-4198-aca2-dc6c28b50e8b)
 
+Restart the Puppet server 
+
+`sudo systemctl restart puppetserver`
+
+![image](https://github.com/user-attachments/assets/28e29947-87cb-4108-9ca4-1d1bffbd74ed)
+
+Start and enable the server, then verify that the Puppet server is running
+
+```
+sudo systemctl start puppetserver
+sudo systemctl enable puppetserver
+sudo systemctl status puppetserver
+```
+
+![image](https://github.com/user-attachments/assets/7edb644d-7882-4745-90b4-e451797ee06a)
+
+
+
 ***
 
 ### Challenges
