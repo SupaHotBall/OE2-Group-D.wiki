@@ -36,6 +36,11 @@ Adding host entries to /etc/hosts on all servers
 
 ![image](https://github.com/user-attachments/assets/55f90189-8f07-4415-827d-0dd3513c7ec2)
 
+Test network connectivity using the ping command
+
+![image](https://github.com/user-attachments/assets/bb9c22d1-67d1-408a-b5ad-0245cf1bfeb8)
+
+![image](https://github.com/user-attachments/assets/edc073d8-aed6-44b8-9e08-19c19e5b18e3)
 
 ***
 
