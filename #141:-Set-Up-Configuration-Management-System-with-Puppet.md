@@ -42,6 +42,17 @@ Test network connectivity using the ping command
 
 ![image](https://github.com/user-attachments/assets/edc073d8-aed6-44b8-9e08-19c19e5b18e3)
 
+Add Puppet repo on the management server using the following code
+
+```
+ wget https://apt.puppetlabs.com/puppet7-release-jammy.deb
+ sudo dpkg-i puppet7-release-jammy.deb
+ sudo apt update
+```
+
+![image](https://github.com/user-attachments/assets/6907664e-ac57-4fbd-9227-d9827fd5d69d)
+
+
 ***
 
 ### Challenges
