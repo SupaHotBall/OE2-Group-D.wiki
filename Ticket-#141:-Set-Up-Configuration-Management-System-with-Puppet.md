@@ -106,17 +106,22 @@ Uninstall VIM and check that the DB-server reinstalls it
 
 ![image](https://github.com/user-attachments/assets/cde75253-5040-4d45-a2b9-776cf986be1e)
 
-
 ***
 
 ### Challenges
+
+CA certificates could not be fetched, this was resolved after the certificates had been signed.
 
 ***
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=141
 
 ***
