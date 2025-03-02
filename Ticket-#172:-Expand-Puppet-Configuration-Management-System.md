@@ -11,6 +11,11 @@
 
 ### Steps Taken
 
+**Backup Server**
+
+
+**App Server**
+
 ***
 
 ### Challenges
