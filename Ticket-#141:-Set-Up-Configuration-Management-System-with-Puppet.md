@@ -82,6 +82,29 @@ sudo systemctl status puppetserver
 
 ![image](https://github.com/user-attachments/assets/7edb644d-7882-4745-90b4-e451797ee06a)
 
+Regenerate certificates and clean CA folders if required
+
+https://www.puppet.com/docs/puppet/7/ssl_regenerate_certificates.html
+
+View pending certificate requests on the puppet management server
+
+`sudo puppetserver ca list`
+
+![image](https://github.com/user-attachments/assets/8abd16bd-a4ca-4f00-848f-9530b9f9c8ad)
+
+Sign the agent's certificate
+
+`sudo puppetserver ca sign --certname <AGENT_CERTNAME>`
+
+![image](https://github.com/user-attachments/assets/97c9fcf0-b777-4975-9509-41a0be891247)
+
+Edit site.pp file with vim package installation configuration
+
+![image](https://github.com/user-attachments/assets/735b75a5-a41f-41e3-b4de-d044e63c6546)
+
+Uninstall VIM and check that the DB-server reinstalls it
+
+![image](https://github.com/user-attachments/assets/cde75253-5040-4d45-a2b9-776cf986be1e)
 
 
 ***
