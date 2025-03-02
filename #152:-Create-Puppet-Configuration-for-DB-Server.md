@@ -7,13 +7,11 @@
 - Code `sudo apt install puppet-agent -y`
 
 ## Configure the Puppet agent
-- Edit the puppet agent configuration file
 - Code `sudo nano /etc/puppetlabs/puppet/puppet.conf`
-- Add the following lines under the [main] section
-- `server = db-d`
+- `server = mgmt-d`
 - `certname = db-d.oe2.org.nz`
 
-![image](https://github.com/user-attachments/assets/5ef9a142-b2c8-4ae7-804f-f68e22b16dd0)
+![image](https://github.com/user-attachments/assets/88f88298-faf9-4097-ae60-9f83de910931)
 
 ## Start the puppet agent
 - Code `sudo systemctl start puppet`
