@@ -22,7 +22,7 @@
 
 ![image](https://github.com/user-attachments/assets/ccffa712-5da5-42c0-bd30-057133e69511)
 
-**Instakk the puppet agent package**
+**Install the puppet agent package**
 - Code `sudo apt install puppet-agent -y`
 
 ![image](https://github.com/user-attachments/assets/e9412929-d6b3-46e8-b1c0-37aed22bd76a)
