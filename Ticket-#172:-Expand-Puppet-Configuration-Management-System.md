@@ -1,4 +1,4 @@
-### Task 
+# Task 
 
 * Add Servers as Puppet Agents:
 * Install Puppet agent software on the remaining servers.
@@ -9,12 +9,19 @@
 
 ***
 
-### Steps Taken
+# Steps Taken
 
-**Backup Server**
+## Backup Server
 
 
-**App Server**
+## App Server
+**Add the puppet reporsitory**
+- Code `wget https://apt.puppet.com/puppet7-release-jammy.deb`
+- Code `sudo dpkg -i puppet7-release-jammy.deb`
+- Code `sudo apt update`
+
+![image](https://github.com/user-attachments/assets/ccffa712-5da5-42c0-bd30-057133e69511)
+
 
 ***
 
