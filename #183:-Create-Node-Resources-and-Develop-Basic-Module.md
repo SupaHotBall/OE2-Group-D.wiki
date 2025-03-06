@@ -26,6 +26,34 @@ sudo mkdir /etc/puppetlabs/code/modules/sudo/manifests
 ```
 ![image](https://github.com/user-attachments/assets/89814c3e-11ee-440b-9bfb-ddf3dff4d541)
 
+Create the file init.pp in the directory /etc/puppetlabs/code/modules/sudo/manifests
+
+`sudo nano init.pp`
+
+![image](https://github.com/user-attachments/assets/90c12ded-91d1-4bb0-bfc5-e378c7d1a1fb)
+
+Edit the init.pp file with the following code
+
+```
+class sudo {
+    package { 'sudo':
+        ensure => present,
+    }
+
+    file { '/etc/sudoers':
+        owner   => 'root',
+        group   => 'root',
+        mode    => '0440',
+        source  => 'puppet:///modules/sudo/etc/sudoers',
+        require => Package['sudo'],
+    }
+}
+
+```
+
+![image](https://github.com/user-attachments/assets/6ce8f81b-9414-4684-81af-abbc12f6df3f)
+
+
 
 ***
 
