@@ -11,6 +11,10 @@
 
 ### Steps Taken
 
+Create directories under /etc/puppetlabs/code/modules 
+
+`sudo mkdir /etc/puppetlabs/code/modules/sudo`
+
 ***
 
 ### Challenges
