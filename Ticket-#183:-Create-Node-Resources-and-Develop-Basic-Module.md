@@ -104,12 +104,18 @@ Apps Server:
 
 ### Challenges
 
+I had permission issues when trying to access the puppet directories but found the command to change the ownership to Puppet which resolved the permission issues.
+
 ***
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=183
 
 ***
