@@ -55,7 +55,12 @@ class sudo {
 
 Create the directory `sudo mkdir -p /etc/puppetlabs/code/modules/sudo/files/etc/`
 
-Then copy the sudoers file into that directory with `sudo cp /etc/sudoers /etc/puppetlabs/code/modules/sudo/files/etc/sudoers`
+Then copy the sudoers file into that directory with 
+
+```
+sudo cp /etc/sudoers /etc/puppetlabs/code/modules/sudo/files/etc/sudoers
+```
+![image](https://github.com/user-attachments/assets/70ddfdd2-10f9-48f2-9539-d96b5c864030)
 
 ***
 
