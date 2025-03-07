@@ -62,6 +62,26 @@ sudo cp /etc/sudoers /etc/puppetlabs/code/modules/sudo/files/etc/sudoers
 ```
 ![image](https://github.com/user-attachments/assets/70ddfdd2-10f9-48f2-9539-d96b5c864030)
 
+Edit the site.pp file in the manifests to include sudo under the node resource for the DB server
+
+![image](https://github.com/user-attachments/assets/e9ec72db-d786-4909-8d4c-178714422e0c)
+
+Set the ownership of the files/directory and all contents to the Puppet user to ensure there are no permission issues.
+
+`sudo chown -R puppet:puppet /etc/puppetlabs/code/modules/sudo/files/`
+
+![image](https://github.com/user-attachments/assets/e28d7c4e-ec45-4df4-8e55-8122321a14ad)
+
+Restart the puppet server so that the changes apply.
+
+`sudo systemctl restart puppetserver`
+
+In the (agent) DB server, start the configuration manually
+
+`sudo puppet agent --server=mgmt-d --no-daemonize --verbose --onetime`
+
+![image](https://github.com/user-attachments/assets/3998380f-919d-49be-91c9-30b9c27aebc9)
+
 ***
 
 ### Challenges
