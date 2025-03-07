@@ -82,6 +82,24 @@ In the (agent) DB server, start the configuration manually
 
 ![image](https://github.com/user-attachments/assets/3998380f-919d-49be-91c9-30b9c27aebc9)
 
+To configure for the remaining servers, edit the site.pp file to include sudo in all of them.
+
+![image](https://github.com/user-attachments/assets/cb2e2e12-0d95-4a0f-be43-e82509e4af6a)
+
+Ensure that all ca certificates are signed by the management server.
+
+```
+sudo puppetserver ca list
+sudo puppetserver ca sign --all
+```
+Backup Server:
+
+![image](https://github.com/user-attachments/assets/9a195e1d-a4df-415a-bbc2-5bf72a62b39d)
+
+Apps Server:
+
+![image](https://github.com/user-attachments/assets/c89b36e9-fcd9-47f9-8038-6713ea960690)
+
 ***
 
 ### Challenges
