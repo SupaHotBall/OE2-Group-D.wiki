@@ -12,9 +12,16 @@
 
 ### Steps Taken
 
+Create the Puppet module structure (etc/puppetlabs/code/modules) on the management server.
 
+![image](https://github.com/user-attachments/assets/9df2c936-8773-4a8e-bc06-974d97e5e8f0)
 
-
+```
+sudo mkdir ntp_service
+sudo mkdir ntp_service/manifests
+sudo mkdir ntp_service/files
+sudo mkdir ntp_service/templates
+```
 
 
 ***
