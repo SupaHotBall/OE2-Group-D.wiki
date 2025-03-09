@@ -23,6 +23,10 @@ sudo mkdir ntp_service/files
 sudo mkdir ntp_service/templates
 ```
 
+Create the init.pp file in the manifests subdirectory.
+
+![image](https://github.com/user-attachments/assets/557cf207-23fe-4fb0-838a-86a2a9b8278a)
+
 
 ***
 
