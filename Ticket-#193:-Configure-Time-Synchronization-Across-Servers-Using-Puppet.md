@@ -79,23 +79,22 @@ Check NTP for logs if there are any errors
 
 `sudo tail -f /var/log/syslog | grep ntp`
 
-
-
-
-
-
-
-
 ***
 
 ### Challenges
+
+N/A
 
 ***
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=193
 
 ***
