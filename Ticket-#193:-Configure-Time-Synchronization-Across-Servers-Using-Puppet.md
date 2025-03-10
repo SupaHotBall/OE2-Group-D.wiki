@@ -43,6 +43,45 @@ Apply the module to all puppet nodes in the site.pp file located at /etc/puppetl
 
 ![image](https://github.com/user-attachments/assets/2c5b1273-9a89-45b7-97fa-b2ec506cacfe)
 
+**Repeat steps below for all servers - db, apps and backup**
+
+Run the puppet agent on each machine to apply the configuration
+
+`sudo puppet agent --server=mgmt-d --no-daemonize --verbose --onetime`
+
+![image](https://github.com/user-attachments/assets/d7f14408-3b44-463e-a706-d32eb6de5af7)
+
+Verify that the ntp service is running
+
+`sudo systemctl status ntp`
+
+![image](https://github.com/user-attachments/assets/c738746a-1675-45aa-90df-7131ab1cf04c)
+
+Check for ntp synchronization
+
+`ntpq -p`
+
+![image](https://github.com/user-attachments/assets/025db0dd-5393-4f61-81ba-c360f63106f9)
+
+Check the time accuracy between the agents and the master are consistent within milliseconds.
+
+`date`
+
+mgmt-d server:
+
+![image](https://github.com/user-attachments/assets/f60b4cad-cd75-48a3-b4e1-8c7db37abefb)
+
+db-d server:
+
+![image](https://github.com/user-attachments/assets/5872073d-a0b8-4e00-96d3-ad3659bc5e7c)
+
+Check NTP for logs if there are any errors
+
+`sudo tail -f /var/log/syslog | grep ntp`
+
+
+
+
 
 
 
