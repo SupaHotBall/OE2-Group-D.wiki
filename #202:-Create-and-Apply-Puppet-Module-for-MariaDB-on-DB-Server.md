@@ -1,8 +1,87 @@
 ### Task 
-
+- Create Puppet Module
+- Apply Configuration
+- Validation
 ***
 
 ### Steps Taken
+Create the Puppet module structure for the mariadb module (/etc/puppetlabs/code/modules/mariadb) on the management server.
+
+![image](https://github.com/user-attachments/assets/607bdfe8-efbb-4c7d-8d42-a4e34ef6696b)
+
+
+```
+mariadb/
+mariadb/files/50-server.cnf
+mariadb/manifests/init.pp
+mariadb/manifests/install.pp
+mariadb/manifests/config.pp
+mariadb/manifests/service.pp
+mariadb/templates/
+```
+Create the 50-server.cnf file in the files subdirectory
+
+![image](https://github.com/user-attachments/assets/813afdfd-b1b7-4eba-b5c9-ccaece7479db)
+
+```
+sudo mkdir 50-server.cnf
+```
+Create the init.pp file in the manifests subdirectory
+
+![image](https://github.com/user-attachments/assets/3f80d357-72f9-4f32-a980-2669c9ba5836)
+
+```
+sudo nano init.pp
+```
+
+Edit the init.pp file with the code for managing mariadb
+
+![image](https://github.com/user-attachments/assets/0369ef39-26dc-497c-9d6d-bed9b4ca54ac)
+
+Create the install.pp file in the manifests subdirectory
+
+![image](https://github.com/user-attachments/assets/b4764bed-523e-421b-a67d-824887a327a1)
+
+```
+sudo nano install.pp
+```
+
+Edit the install.pp file with the code for handles the installation of mariadb
+
+![image](https://github.com/user-attachments/assets/6fdfb3cd-11d5-4566-9cfe-1dd8844a032c)
+
+Create the config.pp file in the manifests subdirectory
+
+![image](https://github.com/user-attachments/assets/4ede764e-01ab-47b5-8477-e3926746bf7d)
+
+```
+sudo nano config.pp
+```
+
+Edit the config.pp file with the code for manages the configuration of mariadb
+
+![image](https://github.com/user-attachments/assets/1d887d49-17a2-40c4-b175-bed713edecc8)
+
+Create the sservice.pp file in the manifests subdirectory
+
+![image](https://github.com/user-attachments/assets/8fda3db0-95cb-4bff-93e1-6f246e383b68)
+
+```
+sudo nano service.pp
+```
+
+Edit the service.pp file with the code for ensures that the MariaDB service is running and enabled to start on boot
+
+![image](https://github.com/user-attachments/assets/a64a6a78-f0a1-400b-bce9-8766e97d5cbb)
+
+
+
+
+
+
+
+
+
 
 ***
 
