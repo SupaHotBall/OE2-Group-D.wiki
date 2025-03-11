@@ -86,22 +86,36 @@ Run puppet agent on db server to apply the configuration
 sudo puppet agent --server=mgmt-d --no-daemonize --verbose --onetime
 ``` 
 
+Verification that the MariaDB is installed, configured and running correctly
 
+![image](https://github.com/user-attachments/assets/fef750a1-75e3-402d-9a84-952a4fc79224)
 
+```
+sudo systemctl status mysql
+```
 
+Log in to MariaDB with the default root user and review the logs (/var/log/mysql/) to ensure there are no errors during the installation or configuration process
 
+![image](https://github.com/user-attachments/assets/52e86091-8775-430c-bd1d-f55f9f4e5ebb)
+
+```
+sudo mysql -u root -p
+```
 
 
 ***
 
 ### Challenges
+N/A
 
 ***
 
 ### External Resources
+N/A
 
 ***
 
 ### Ticket Reference 
+N/A
 
 ***
