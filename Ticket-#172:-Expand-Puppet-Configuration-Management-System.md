@@ -94,11 +94,11 @@
 
 
 ### Challenges
-
+N/A
 ***
 
 ### External Resources
-
+N/A
 ***
 
 ### Ticket Reference 
