@@ -116,6 +116,5 @@ N/A
 ***
 
 ### Ticket Reference 
-N/A
 
 ***
