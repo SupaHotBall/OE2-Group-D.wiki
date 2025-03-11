@@ -74,8 +74,17 @@ Edit the service.pp file with the code for ensures that the MariaDB service is r
 
 ![image](https://github.com/user-attachments/assets/a64a6a78-f0a1-400b-bce9-8766e97d5cbb)
 
+Applying the module in the node definition for my database server
 
+![image](https://github.com/user-attachments/assets/265f2b66-7157-4fbe-a1f0-532d60cb8554)
 
+Run puppet agent on db server to apply the configuration
+
+![image](https://github.com/user-attachments/assets/43f600cc-135c-49ec-b43b-d5b6f721d7e9)
+
+```
+sudo puppet agent --server=mgmt-d --no-daemonize --verbose --onetime
+``` 
 
 
 
