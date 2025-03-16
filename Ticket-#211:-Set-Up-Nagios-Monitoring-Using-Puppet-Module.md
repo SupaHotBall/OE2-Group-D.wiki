@@ -92,12 +92,31 @@ sudo systemctl status nagios4.service
 
 ![image](https://github.com/user-attachments/assets/a2ae795e-a519-4c49-b231-5e716031c239)
 
-
 Configure the service.pp file next
+
+![image](https://github.com/user-attachments/assets/1b992fca-d587-4b25-8ba3-0deb16ef6d29)
+
 
 ***
 
 ### Challenges
+
+```
+Error: Systemd start for nagios failed!
+journalctl log for nagios:
+-- No entries --
+
+Error: /Stage[main]/Nagios::Service/Service[nagios]/ensure: change from 'stopped                                                                                                                                                                                               ' to 'running' failed: Systemd start for nagios failed!
+journalctl log for nagios:
+-- No entries --
+```
+![image](https://github.com/user-attachments/assets/787f83e6-6f86-46c9-af0a-31af866234c7)
+
+
+The above error was encountered while trying to apply the service.pp configuration to the server with puppet agent test. The reason for this error was because the service name in the file was named incorrectly as "nagios" instead of "nagios4" which is the correct name of the service. Once this was changed, the configuration applied successfully.
+
+![image](https://github.com/user-attachments/assets/9dc9a8ce-687e-4474-b239-77beb9e07cc1)
+
 
 ***
 
