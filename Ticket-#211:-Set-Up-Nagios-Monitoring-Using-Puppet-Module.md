@@ -22,6 +22,22 @@
 
 ### Steps Taken
 
+Create the directory for the nagios module in the puppet modules directory
+
+`sudo mkdir /etc/puppetlabs/code/modules/nagios`
+
+![image](https://github.com/user-attachments/assets/3b6a084e-0ebd-4c2c-86ac-f444dcd6a125)
+
+Inside the nagios module directory; create the manifests, files and templates directories
+
+```
+sudo mkdir /etc/puppetlabs/code/modules/nagios/manifests
+sudo mkdir /etc/puppetlabs/code/modules/nagios/files
+sudo mkdir /etc/puppetlabs/code/modules/nagios/templates
+```
+![image](https://github.com/user-attachments/assets/feb019c5-66b0-4ccf-88fb-311f29aff9fd)
+
+
 ***
 
 ### Challenges
