@@ -167,7 +167,18 @@ Install the puppet nagios plugin on the puppet master
 
 ![image](https://github.com/user-attachments/assets/094e3818-02b3-4d43-8af8-14e387501198)
 
-Verify that the nagios web interface is working
+Check Apache configuration. Open the Nagios Apache config file at /etc/apache2/conf-enabled/nagios4-cgi.conf
+Edit the configuration to allow all ips
+
+![image](https://github.com/user-attachments/assets/83f9c8a4-1c1d-4ffe-a76f-ed1bc7b02b69)
+ 
+Restart apache2.service and nagios4.service to ensure that the changes are applied
+
+![image](https://github.com/user-attachments/assets/621e1a1d-216b-4248-a450-57521eeb7d74)
+
+Check that the web interface for Nagios is accessible
+
+![image](https://github.com/user-attachments/assets/b50296c5-7771-4226-b64b-0233ef3dd27f)
 
 ***
 
