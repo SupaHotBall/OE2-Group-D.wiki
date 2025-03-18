@@ -161,8 +161,13 @@ Apply the module
 
 ![image](https://github.com/user-attachments/assets/b386aa48-2575-4cfd-9564-5a729b0c538b)
 
-Verify that the nagios web interface is working
+Install the puppet nagios plugin on the puppet master
 
+`puppet module install puppetlabs-nagios core`
+
+![image](https://github.com/user-attachments/assets/094e3818-02b3-4d43-8af8-14e387501198)
+
+Verify that the nagios web interface is working
 
 ***
 
