@@ -83,6 +83,10 @@ class nagios {
 
 ![image](https://github.com/user-attachments/assets/2a5f4f14-a761-466f-a5ff-d4eb4f6aa782)
 
+Configure the service.pp file next
+
+![image](https://github.com/user-attachments/assets/1b992fca-d587-4b25-8ba3-0deb16ef6d29)
+
 Test that the configuration has applied to the server
 
 ```
@@ -92,9 +96,72 @@ sudo systemctl status nagios4.service
 
 ![image](https://github.com/user-attachments/assets/a2ae795e-a519-4c49-b231-5e716031c239)
 
-Configure the service.pp file next
+Ensure that the service class is included in the init.pp file.
 
-![image](https://github.com/user-attachments/assets/1b992fca-d587-4b25-8ba3-0deb16ef6d29)
+Create the htpasswd.users file and add nagiosadmin as the user
+
+`sudo htpasswd -c /etc/puppetlabs/code/environments/production/modules/nagios/files/htpasswd.users nagiosadmin`
+
+![image](https://github.com/user-attachments/assets/92100d1e-16fa-47c2-816c-c966c2cdc6e2)
+
+Configure the config.pp file
+
+```
+class nagios::config {
+    file { "/etc/nagios4/nagios.cfg":
+        ensure  => present,
+        source  => "puppet:///modules/nagios/nagios.cfg",
+        mode    => "0444",
+        owner   => "root",
+        group   => "root",
+        require => Class["nagios::install"],
+        notify  => Class["nagios::service"],
+    }
+
+    file { "/etc/nagios4/htpasswd.users":
+        ensure  => present,
+        source  => "puppet:///modules/nagios/htpasswd.users",
+        mode    => "0644",
+        owner   => "root",
+        group   => "root",
+        require => Class["nagios::install"],
+        notify  => Class["nagios::service"],
+    }
+
+    file { "/etc/nagios4/conf.d":
+        ensure  => directory,
+        mode    => "0775",
+        owner   => "root",
+        group   => "puppet",
+        require => Class["nagios::install"],
+    }
+
+    nagios_host { "db-x.oe2.org.nz":
+        target               => "/etc/nagios4/conf.d/ppt_hosts.cfg",
+        alias                => "db",
+        check_period         => "24x7",
+        max_check_attempts   => 3,
+        check_command        => "check-host-alive",
+        notification_interval => 30,
+        notification_period  => "24x7",
+        notification_options => "d,u,r",
+        mode                 => "0444",
+    }
+}
+
+
+
+```
+
+![image](https://github.com/user-attachments/assets/79c6a277-7c84-4bc5-b8a8-405141ccf658)
+
+Apply the module
+
+`sudo puppet agent --test`
+
+![image](https://github.com/user-attachments/assets/b386aa48-2575-4cfd-9564-5a729b0c538b)
+
+Verify that the nagios web interface is working
 
 
 ***
