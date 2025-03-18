@@ -194,8 +194,12 @@ The above error was encountered while trying to apply the service.pp configurati
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+N/A
 
 ***
