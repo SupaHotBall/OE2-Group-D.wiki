@@ -1,5 +1,7 @@
 ### Task 
-
+- Define Nagios Hosts
+- Create Host Groups
+- Define Services
 ***
 
 ### Steps Taken
