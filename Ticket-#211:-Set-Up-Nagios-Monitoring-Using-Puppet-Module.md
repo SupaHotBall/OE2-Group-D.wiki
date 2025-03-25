@@ -195,11 +195,17 @@ journalctl log for nagios:
 ```
 ![image](https://github.com/user-attachments/assets/787f83e6-6f86-46c9-af0a-31af866234c7)
 
-
 The above error was encountered while trying to apply the service.pp configuration to the server with puppet agent test. The reason for this error was because the service name in the file was named incorrectly as "nagios" instead of "nagios4" which is the correct name of the service. Once this was changed, the configuration applied successfully.
 
 ![image](https://github.com/user-attachments/assets/9dc9a8ce-687e-4474-b239-77beb9e07cc1)
 
+To fix the issue of cgi files being downloaded instead of executed, enable the cgi module.
+
+`a2endmod cgi`
+
+Restart apache2 after
+
+`systemctl restart apache2`
 
 ***
 
