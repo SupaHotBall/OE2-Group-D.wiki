@@ -53,13 +53,19 @@ Run the following command to perform a select query on a nonexistent database wh
 
 ### Challenges
 
+
+
 ***
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=236
 
 ***
 
