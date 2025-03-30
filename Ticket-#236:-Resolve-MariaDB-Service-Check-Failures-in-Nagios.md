@@ -49,6 +49,19 @@ Run the following command to perform a select query on a nonexistent database wh
 
 ![image](https://github.com/user-attachments/assets/a0800455-35f3-4996-b81c-886216775c75)
 
+Run the command below on the management server (use the same password as the password in the query in mariadb server)
+
+`/usr/lib/nagios/plugins/check_mysql -H db-d -u nagios -p rushhour`
+
+![image](https://github.com/user-attachments/assets/39fd221e-b197-42e2-b49c-8984803b8715)
+
+Edit this line in the puppet module config.pp file. It should pass in the values of the user and the password created earlier
+
+`check_mysql_cmdlinecred!nagios!rushhour`
+
+![image](https://github.com/user-attachments/assets/88823dc7-65fe-4c05-b1f4-9b7e33ef5c5b)
+
+
 ***
 
 ### Challenges
