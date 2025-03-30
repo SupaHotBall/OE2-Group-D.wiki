@@ -27,8 +27,15 @@ Check that MariaDB is running on the DB server
 
 ![image](https://github.com/user-attachments/assets/e27c4542-9a87-4bd1-9d2d-9d07f901f199)
 
+Test the check command manually
 
+`/usr/lib/nagios/plugins/check_mysql -H db-d`
 
+![image](https://github.com/user-attachments/assets/e0618853-a510-4aa6-82b3-a9dd24658086)
+
+The output should match the error on the Nagios web interface
+
+![image](https://github.com/user-attachments/assets/b61cedb4-1e5c-4b5a-8101-d5c11c5ae592)
 
 
 
