@@ -49,8 +49,6 @@ Run the following command to perform a select query on a nonexistent database wh
 
 ![image](https://github.com/user-attachments/assets/a0800455-35f3-4996-b81c-886216775c75)
 
-
-
 ***
 
 ### Challenges
