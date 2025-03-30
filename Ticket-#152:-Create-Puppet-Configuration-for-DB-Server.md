@@ -1,5 +1,7 @@
 ### Task 
 
+**Create a Puppet configuration to automate the setup and management of the client’s Database server**
+
 ***
 
 ### Steps Taken
