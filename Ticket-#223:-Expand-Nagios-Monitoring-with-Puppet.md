@@ -133,17 +133,38 @@ Create MySQL Services
 
 ![{6ACE486B-67C5-49F9-886F-FE3E8743D855}](https://github.com/user-attachments/assets/df8e0eca-c893-4abc-816a-3c0412091c1d)
 
+If you want to remove Swap Usage from being displayed in the Nagios web interface, follow these steps:
 
+Navigate to the Configuration Directory
+
+```
+cd /etc/nagios4/objects
+```
+
+Edit the localhost.cfg File
+
+```
+sudo nano localhost.cfg
+```
+
+Comment Out the Swap Usage Section
+
+![{F578C1A8-3157-48D5-9FE8-5525754ABB62}](https://github.com/user-attachments/assets/82ddcd28-2e7b-4f7e-9468-3cc555535d68)
+
+Restart Nagios
+```
+sudo systemctl restart nagios4
+```
 
 
 ***
 
 ### Challenges
-
+N/A
 ***
 
 ### External Resources
-
+N/A
 ***
 
 ### Ticket Reference 
