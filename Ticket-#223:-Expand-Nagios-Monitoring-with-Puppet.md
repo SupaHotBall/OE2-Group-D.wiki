@@ -1,7 +1,18 @@
 ### Task 
-- Define Nagios Hosts
-- Create Host Groups
-- Define Services
+
+**Define Nagios Hosts**
+- Add nagios_host resources for all servers (app-x.oe2.org.nz, backup-x.oe2.org.nz, and mgmt-x.oe2.org.nz).
+- Ensure all host configurations are written to /etc/nagios4/conf.d/ppt_hosts.cfg.
+
+**Create Host Groups**
+- Define a host group for SSH servers (my-ssh-servers).
+-  Define a host group for the database server (my-db-servers).
+- Ensure host group configurations are written to /etc/nagios4/conf.d/ppt_hostgroups.cfg.
+
+**Define Services**
+- Create a service to monitor SSH for the my-ssh-servers host group.
+- Create a service to monitor MySQL for the my-db-servers host group.
+- Ensure service configurations are written to /etc/nagios4/conf.d/ppt_services.cfg. 
 ***
 
 ### Steps Taken
