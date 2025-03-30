@@ -37,6 +37,17 @@ The output should match the error on the Nagios web interface
 
 ![image](https://github.com/user-attachments/assets/b61cedb4-1e5c-4b5a-8101-d5c11c5ae592)
 
+Log in to MariaDB shell with the default root user
+
+`sudo my sql -u root -p`
+
+![image](https://github.com/user-attachments/assets/29707318-95be-4c8f-8161-391aceebe9e6)
+
+Run the following command to perform a select query on a nonexistent database which is enough for Nagios check to pass
+
+`GRANT SELECT ON nagiosdb.* TO 'nagios'@'13.75.179.27' IDENTIFIED BY 'mypasswd';`
+
+![image](https://github.com/user-attachments/assets/a0800455-35f3-4996-b81c-886216775c75)
 
 
 
