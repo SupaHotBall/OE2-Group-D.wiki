@@ -1,7 +1,17 @@
 ### Task 
-- Create Puppet Module
-- Apply Configuration
-- Validation
+
+**Create Puppet Module**
+- Develop a Puppet module to install and configure MariaDB on the database server.
+- Include necessary configurations (e.g., files, users, groups, service)
+
+**Apply Configuration**
+- Apply the Puppet module to the database server.
+- Verify that MariaDB is installed, configured, and running correctly.
+
+**Validation**
+- Test the MariaDB installation and configuration..
+- Ensure the module can be reused as a template for future modules.
+
 ***
 
 ### Steps Taken
@@ -116,5 +126,5 @@ N/A
 ***
 
 ### Ticket Reference 
-
+https://rt.dataraster.com/Ticket/Display.html?id=202
 ***
