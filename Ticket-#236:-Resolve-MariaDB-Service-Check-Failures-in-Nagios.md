@@ -75,7 +75,9 @@ Restart the nagios4 service
 
 ### Challenges
 
+The first time a user was created, the db server wouldn't connect still due to permission issues. In order to resolve this, the user was deleted and then recreated and had flush privileges applied to it. After this, connection was successful.
 
+![image](https://github.com/user-attachments/assets/85c3b134-5993-4399-ab2d-012fa0eb68c9)
 
 ***
 
