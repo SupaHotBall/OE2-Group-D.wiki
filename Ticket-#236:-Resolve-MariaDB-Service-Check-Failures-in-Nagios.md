@@ -71,6 +71,10 @@ Restart the nagios4 service
 
 ![image](https://github.com/user-attachments/assets/022b178d-c700-49f1-b0cd-e3a944365823)
 
+Verify that the Nagios check is passing 
+
+![image](https://github.com/user-attachments/assets/8af286e2-e96e-4cf6-872b-32dc9a555b8e)
+
 ***
 
 ### Challenges
