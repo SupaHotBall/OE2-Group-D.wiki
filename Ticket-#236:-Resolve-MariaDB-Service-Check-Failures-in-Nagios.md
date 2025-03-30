@@ -21,6 +21,16 @@
 
 ### Steps Taken
 
+Check that MariaDB is running on the DB server
+
+`systemctl status mariadb`
+
+![image](https://github.com/user-attachments/assets/e27c4542-9a87-4bd1-9d2d-9d07f901f199)
+
+
+
+
+
 
 
 ***
