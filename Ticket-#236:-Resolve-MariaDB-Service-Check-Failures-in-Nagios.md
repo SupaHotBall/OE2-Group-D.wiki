@@ -79,6 +79,8 @@ The first time a user was created, the db server wouldn't connect still due to p
 
 ![image](https://github.com/user-attachments/assets/85c3b134-5993-4399-ab2d-012fa0eb68c9)
 
+MariaDB server conf file was not configured correctly and this needs to be fixed before proceeding
+
 ***
 
 ### External Resources
