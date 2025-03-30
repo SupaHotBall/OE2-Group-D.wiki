@@ -61,6 +61,15 @@ Edit this line in the puppet module config.pp file. It should pass in the values
 
 ![image](https://github.com/user-attachments/assets/88823dc7-65fe-4c05-b1f4-9b7e33ef5c5b)
 
+Ensure that puppet agent test is ran to apply the configuration everytime the config.pp file is updated
+
+`sudo puppet agent --test`
+
+![image](https://github.com/user-attachments/assets/9bc26cf7-18a6-4d27-8335-69c8547a8e2a)
+
+Restart the nagios4 service
+
+![image](https://github.com/user-attachments/assets/022b178d-c700-49f1-b0cd-e3a944365823)
 
 ***
 
