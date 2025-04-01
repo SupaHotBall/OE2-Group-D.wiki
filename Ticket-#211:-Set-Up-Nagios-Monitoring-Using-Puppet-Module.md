@@ -40,10 +40,10 @@ sudo mkdir /etc/puppetlabs/code/modules/nagios/templates
 Create the .pp files within the manifests directory
 
 ```
-sudo mkdir /etc/puppetlabs/code/modules/nagios/manifests/config.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios/manifests/init.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios/manifests/install.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios/manifests/service.pp
+sudo nano /etc/puppetlabs/code/modules/nagios/manifests/config.pp
+sudo nano /etc/puppetlabs/code/modules/nagios/manifests/init.pp
+sudo nano /etc/puppetlabs/code/modules/nagios/manifests/install.pp
+sudo nano /etc/puppetlabs/code/modules/nagios/manifests/service.pp
 ```
 
 ![image](https://github.com/user-attachments/assets/f9394bc7-8e48-4845-b66f-62da23b50152)
