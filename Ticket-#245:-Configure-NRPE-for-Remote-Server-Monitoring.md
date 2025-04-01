@@ -76,8 +76,19 @@ class nagios {
 
 Configure the service.pp file
 
+```
+class nagiosnrpe::service {
+  service { 'nagios-nrpe-server':
+    ensure     => running,
+    hasstatus  => true,
+    hasrestart => true,
+    enable     => true,
+    require    => Class['nagiosnrpe::install'],
+  }
+}
+```
 
-
+![image](https://github.com/user-attachments/assets/5e295d0a-160e-447b-b9b2-e04e27900ecb)
 
 
 ***
