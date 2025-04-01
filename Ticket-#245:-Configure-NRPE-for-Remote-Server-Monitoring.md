@@ -38,12 +38,15 @@ sudo mkdir /etc/puppetlabs/code/modules/nagios_nrpe/templates
 Create the .pp files in the manifests directory
 
 ```
-sudo mkdir /etc/puppetlabs/code/modules/nagios_nrpe/manifests/config.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios_nrpe/manifests/init.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios_nrpe/manifests/install.pp
-sudo mkdir /etc/puppetlabs/code/modules/nagios_nrpe/manifests/service.pp
+sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/config.pp
+sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/init.pp
+sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/install.pp
+sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/service.pp
 ```
-![image](https://github.com/user-attachments/assets/09aa00d1-3714-4e13-a438-86080dc11316)
+
+![image](https://github.com/user-attachments/assets/a3f0dfac-29bf-463b-bf49-c13d07e5e092)
+
+Configure the install class for install.pp
 
 
 ***
