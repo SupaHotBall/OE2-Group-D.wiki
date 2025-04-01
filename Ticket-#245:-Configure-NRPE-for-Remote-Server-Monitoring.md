@@ -74,6 +74,8 @@ class nagios {
 
 ![image](https://github.com/user-attachments/assets/106d6bb3-2c7d-49c6-9575-1b33bbd8d018)
 
+Configure the service.pp file
+
 
 
 
