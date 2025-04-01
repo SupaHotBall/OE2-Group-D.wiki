@@ -94,7 +94,8 @@ Include the service class in the init.pp file
 
 `include nagiosnrpe::service`
 
-![image](https://github.com/user-attachments/assets/51041122-edd6-4a12-8d02-678b375d52ba)
+![image](https://github.com/user-attachments/assets/c9f2d672-fa5c-4c2b-adfc-02c9c53dbad5)
+
 
 
 ***
