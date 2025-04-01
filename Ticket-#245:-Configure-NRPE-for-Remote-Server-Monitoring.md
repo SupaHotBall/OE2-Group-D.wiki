@@ -90,6 +90,10 @@ class nagiosnrpe::service {
 
 ![image](https://github.com/user-attachments/assets/5e295d0a-160e-447b-b9b2-e04e27900ecb)
 
+Include the service class in the init.pp file
+
+![image](https://github.com/user-attachments/assets/51041122-edd6-4a12-8d02-678b375d52ba)
+
 
 ***
 
