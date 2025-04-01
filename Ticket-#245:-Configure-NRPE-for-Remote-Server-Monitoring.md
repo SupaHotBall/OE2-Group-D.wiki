@@ -46,7 +46,7 @@ sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/service.pp
 
 ![image](https://github.com/user-attachments/assets/a3f0dfac-29bf-463b-bf49-c13d07e5e092)
 
-Configure the install class for install.pp. We don't need to create a nagios user and group here because we already did it in the nagios module. Only the required installation package is needed here
+Configure the install class for install.pp. We don't need to create a nagios user and group here because we already did it in the nagios module. Only the required installation packages are needed here
 
 ```
 class nagiosnrpe::install {
@@ -54,10 +54,27 @@ class nagiosnrpe::install {
         ensure  => present,
         require => User["nagios"],
     }
+    package { "nagios-nrpe-plugin":
+        ensure  => present,
+        require => User["nagios"],
+    }
+
 }
 ```
 
-![image](https://github.com/user-attachments/assets/0484c2df-adcc-45f6-b082-05a06dbb844d)
+![image](https://github.com/user-attachments/assets/23ab3599-9987-40be-a767-7d0f1da2b696)
+
+Include the nagiosnrpe::install class within the init.pp file
+
+```
+class nagios {
+  include nagiosnrpe::install
+}
+```
+
+![image](https://github.com/user-attachments/assets/106d6bb3-2c7d-49c6-9575-1b33bbd8d018)
+
+
 
 
 
