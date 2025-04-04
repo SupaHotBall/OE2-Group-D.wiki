@@ -116,6 +116,38 @@ In this scenario, the mounted device is sdb1 so we need the line in the config f
 
 `command[check_sdb1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/sdb1`
 
+![image](https://github.com/user-attachments/assets/568bbba5-74b6-4358-875c-51e7034d1525)
+
+Edit the config.pp file with the correct configuration for the nrpe server
+
+```
+class nagios_nrpe::config {
+  file { "/etc/nagios/nrpe.cfg":
+    ensure  => present,
+    source  => "puppet:///modules/nagios_nrpe/nrpe.cfg",
+    mode    => "0444",
+    owner   => "root",
+    group   => "root",
+    require => Class["nagios_nrpe::install"],
+    notify  => Class["nagios_nrpe::service"],
+  }
+}
+
+```
+
+![image](https://github.com/user-attachments/assets/c313eb80-77a8-4d61-9ea8-2d4815747661)
+
+
+After this is done, restart the nagios-nrpe-server so that the changes will take effect and check that the server is running
+
+```
+sudo systemctl restart nagios-nrpe-server
+sudo systemctl status nagios-nrpe-server
+```
+
+![image](https://github.com/user-attachments/assets/786ea0e1-6eeb-41b1-b74e-b81e49b16380)
+
+
 ***
 
 ### Challenges
