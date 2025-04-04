@@ -147,6 +147,22 @@ sudo systemctl status nagios-nrpe-server
 
 ![image](https://github.com/user-attachments/assets/786ea0e1-6eeb-41b1-b74e-b81e49b16380)
 
+Ensure that the init.pp file includes all the classes
+
+```
+class nagios_nrpe {
+  include nagios_nrpe::install
+  include nagios_nrpe::config
+  include nagios_nrpe::service
+}
+
+```
+
+![image](https://github.com/user-attachments/assets/18673a36-3f89-4a69-b86c-0c43021aec1f)
+
+Run `sudo puppet agent --test` to apply the new configurations
+
+![image](https://github.com/user-attachments/assets/2cc237dd-d9ea-46eb-a151-855aec633adc)
 
 ***
 
