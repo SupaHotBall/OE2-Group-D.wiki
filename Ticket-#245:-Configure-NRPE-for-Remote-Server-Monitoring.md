@@ -170,6 +170,44 @@ Install the plugin package to allow nagios to remote check other servers with NR
 
 ![image](https://github.com/user-attachments/assets/1e683df3-7c63-49f9-836a-550d6cc2a8d1)
 
+Add a new hostgroup and service to the nagios config.pp file to check remote disks
+
+```
+    nagios_hostgroup { "remote-disks":
+        alias   => "Remote Disk Checks",
+        members => "db-d,apps-d,backup-d",
+        target  => "/etc/nagios4/conf.d/hostgroups.cfg",
+        mode    => "0444",
+    }
+
+    nagios_service { "check-disk-nrpe":
+        use                     => "generic-service",
+        hostgroup_name          => "remote-disks",
+        service_description     => "Root Disk Usage",
+        check_command           => "check_nrpe!check_sdb1",
+        target                  => "/etc/nagios4/conf.d/services.cfg",
+        mode                    => "0444",
+    }
+
+```
+
+![image](https://github.com/user-attachments/assets/6056b92a-8999-499c-8b60-270b0f103686)
+
+Include nagios_nrpe in db node in site.pp
+
+![image](https://github.com/user-attachments/assets/1c102ba4-881f-4204-945c-1b2f1ecec1af)
+
+```
+node 'db-d.oe2.org.nz' {
+  include sudo
+  include ntp_service
+  include mariadb
+  include nagios_nrpe  
+  package { 'vim': ensure => present }
+}
+```
+![image](https://github.com/user-attachments/assets/2c42ab18-d19e-4d92-9410-18a793d6d973)
+
 
 ***
 
