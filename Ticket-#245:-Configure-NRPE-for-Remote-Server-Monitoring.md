@@ -49,7 +49,7 @@ sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/manifests/service.pp
 Configure the install class for install.pp. We don't need to create a nagios user and group here because we already did it in the nagios module. Only the required installation packages are needed here
 
 ```
-class nagiosnrpe::install {
+class nagios_nrpe::install {
     package { "nagios-nrpe-server":
         ensure  => present,
         require => User["nagios"],
@@ -64,11 +64,11 @@ class nagiosnrpe::install {
 
 ![image](https://github.com/user-attachments/assets/23ab3599-9987-40be-a767-7d0f1da2b696)
 
-Include the nagiosnrpe::install class within the init.pp file
+Include the nagios_nrpe::install class within the init.pp file
 
 ```
 class nagios {
-  include nagiosnrpe::install
+  include nagios_nrpe::install
 }
 ```
 
@@ -77,7 +77,7 @@ class nagios {
 Configure the service.pp file
 
 ```
-class nagiosnrpe::service {
+class nagios_nrpe::service {
   service { 'nagios-nrpe-server':
     ensure     => running,
     hasstatus  => true,
@@ -92,11 +92,29 @@ class nagiosnrpe::service {
 
 Include the service class in the init.pp file
 
-`include nagiosnrpe::service`
+`include nagios_nrpe::service`
 
 ![image](https://github.com/user-attachments/assets/c9f2d672-fa5c-4c2b-adfc-02c9c53dbad5)
 
+Ensure that the puppet module is applied first so that the nrpe server package is installed on the management server
 
+`sudo puppet agent --test`
+
+Once the package is installed, navigate to the location of the NRPE service configuration file which should be located at /etc/nagios/nrpe.cfg
+
+Copy this file into the files directory in the nagios_nrpe module
+
+'sudo cp /etc/nagios/nrpe.cfg /etc/puppetlabs/code/modules/nagios_nrpe/files/nrpe.cfg'
+
+**It's important to note that the config file which should be edited is the copy, not the original version**
+
+Configure the NRPE server to perform a disk check. Run `df` to see which device is currently mounted on the system. 
+
+![image](https://github.com/user-attachments/assets/bc56f9c2-e4f3-4475-98a4-bdf8495ce2d0)
+
+In this scenario, the mounted device is sdb1 so we need the line in the config file command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda1 needs to be changed to:
+
+`command[check_sdb1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/sdb1`
 
 ***
 
@@ -106,8 +124,12 @@ Include the service class in the init.pp file
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=245
 
 ***
