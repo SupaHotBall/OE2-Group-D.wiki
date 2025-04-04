@@ -208,10 +208,25 @@ node 'db-d.oe2.org.nz' {
 ```
 ![image](https://github.com/user-attachments/assets/2c42ab18-d19e-4d92-9410-18a793d6d973)
 
+Apply the configuration of the puppet module in the db server
+
+![image](https://github.com/user-attachments/assets/3ed3b19b-be5f-45e2-8501-033770d2389a)
+
+Run the command `/usr/lib/nagios/plugins/check_nrpe -H db-d -c check_sdb1` to check that the disk can be successfully read
+
+![image](https://github.com/user-attachments/assets/cd3c3faa-bc20-46ff-a897-9e5e950cdd2a)
 
 ***
 
 ### Challenges
+
+The module failed to apply because a user called nagios doesn't exist
+
+![image](https://github.com/user-attachments/assets/b7ca7384-fcbd-4c58-a597-147407042505)
+
+Fixed the issue by declaring a user in the install.pp file of the nagios_nrpe module instea
+
+![image](https://github.com/user-attachments/assets/0689e6c4-c30b-4f54-9938-c0bc26f19d0c)
 
 ***
 
