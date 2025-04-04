@@ -164,6 +164,13 @@ Run `sudo puppet agent --test` to apply the new configurations
 
 ![image](https://github.com/user-attachments/assets/2cc237dd-d9ea-46eb-a151-855aec633adc)
 
+Install the plugin package to allow nagios to remote check other servers with NRPE
+
+`sudo apt install nagios-nrpe-plugin`
+
+![image](https://github.com/user-attachments/assets/1e683df3-7c63-49f9-836a-550d6cc2a8d1)
+
+
 ***
 
 ### Challenges
