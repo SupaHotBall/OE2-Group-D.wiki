@@ -20,6 +20,24 @@ Edit the site.pp file to include the nagios_nrpe module for apps-d and backup-d
 
 ![image](https://github.com/user-attachments/assets/dea95ced-7092-4180-9056-be72baa0d2d3)
 
+Then run `sudo puppet agent --test` to apply the module to the servers
+
+![image](https://github.com/user-attachments/assets/b535fdcd-1585-406a-b51c-7465d63234c4)
+
+After the module has been applied, check that the check commands work by running them from the management server
+
+```
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_sdb1
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_users
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_load
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_swap
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_total_procs
+/usr/lib/nagios/plugins/check_nrpe -H apps-d -c check_zombie_procs
+```
+
+![image](https://github.com/user-attachments/assets/127cae8a-4145-4e19-a28c-d9772e9d3959)
+
+The check commands work so just repeat the same process for the remaining backup server
 
 ***
 
