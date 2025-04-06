@@ -29,6 +29,11 @@
 
 ### Steps Taken
 
+**Create slack_plugin in modules**
+
+![{0C586C76-F468-45EC-A15D-047B3480A2CB}](https://github.com/user-attachments/assets/46d81870-5de6-40b9-8b8e-190d11f20c40)
+
+
 ***
 
 ### Challenges
