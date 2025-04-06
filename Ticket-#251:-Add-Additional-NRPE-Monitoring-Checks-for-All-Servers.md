@@ -19,6 +19,59 @@ Success Criteria:
 
 ### Steps Taken
 
+Add a nagios service configuration for each monitoring service in the nagios config.pp file
+
+```
+nagios_service { "check-users-nrpe":
+  use                 => "generic-service",
+  hostgroup_name      => "remote-disks",
+  service_description => "Logged-in Users",
+  check_command       => "check_nrpe!check_users",
+  target              => "/etc/nagios4/conf.d/services.cfg",
+  mode                => "0444",
+}
+
+nagios_service { "check-load-nrpe":
+  use                 => "generic-service",
+  hostgroup_name      => "remote-disks",
+  service_description => "System Load",
+  check_command       => "check_nrpe!check_load",
+  target              => "/etc/nagios4/conf.d/services.cfg",
+  mode                => "0444",
+}
+
+nagios_service { "check-swap-nrpe":
+  use                 => "generic-service",
+  hostgroup_name      => "remote-disks",
+  service_description => "Swap Usage",
+  check_command       => "check_nrpe!check_swap",
+  target              => "/etc/nagios4/conf.d/services.cfg",
+  mode                => "0444",
+}
+
+nagios_service { "check-procs-nrpe":
+  use                 => "generic-service",
+  hostgroup_name      => "remote-disks",
+  service_description => "Total Processes",
+  check_command       => "check_nrpe!check_total_procs",
+  target              => "/etc/nagios4/conf.d/services.cfg",
+  mode                => "0444",
+}
+
+nagios_service { "check-zombies-nrpe":
+  use                 => "generic-service",
+  hostgroup_name      => "remote-disks",
+  service_description => "Zombie Processes",
+  check_command       => "check_nrpe!check_zombie_procs",
+  target              => "/etc/nagios4/conf.d/services.cfg",
+  mode                => "0444",
+}
+```
+
+![image](https://github.com/user-attachments/assets/52f9eead-d570-4522-9097-e3cf14aa4e07)
+
+
+
 ***
 
 ### Challenges
