@@ -95,6 +95,11 @@ After the server has applied the module configuration, test that the swap comman
 
 The configuration changes have been successfully applied because previously neither the check_procs or check_swap commands were defined. 
 
+![image](https://github.com/user-attachments/assets/d4c0f26c-f767-47c0-82a4-1b17870d872d)
+
+Now we can see that the commands are working after the editing the config.pp and nagios cfg files
+
+![image](https://github.com/user-attachments/assets/c7c21ed3-6c6f-4d65-a0b2-5274f0781161)
 
 ***
 
