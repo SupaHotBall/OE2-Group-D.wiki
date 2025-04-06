@@ -207,6 +207,14 @@ Restart apache2 after
 
 `systemctl restart apache2`
 
+Language validation error in the init.pp file 
+
+![image](https://github.com/user-attachments/assets/7b8bda51-b8f7-4f07-9aea-1347866dd241)
+
+This error was caused by a typo within the init.pp file. It was resolved and the configuration applied successfully after correcting the language
+
+![image](https://github.com/user-attachments/assets/80bb782c-80b3-4b81-aa06-5f253268e1bc)
+
 ***
 
 ### External Resources
