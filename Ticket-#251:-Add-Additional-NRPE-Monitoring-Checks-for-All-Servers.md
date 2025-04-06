@@ -19,6 +19,12 @@ Success Criteria:
 
 ### Steps Taken
 
+Include commands for the additional checks that we would like to have. In our configuration file, swap is missing from the list so I will define that command
+
+`command[check_swap]=/usr/lib/nagios/plugins/check_swap -w 20% -c 10%`
+
+![image](https://github.com/user-attachments/assets/2414d5f4-88ac-457a-86f1-aed8872a6dbf)
+
 Add a nagios service configuration for each monitoring service in the nagios config.pp file
 
 ```
@@ -69,6 +75,10 @@ nagios_service { "check-zombies-nrpe":
 ```
 
 ![image](https://github.com/user-attachments/assets/52f9eead-d570-4522-9097-e3cf14aa4e07)
+
+Restart the Nagios server
+
+`sudo systemctl restart nagios4`
 
 
 
