@@ -14,6 +14,13 @@ Success Criteria:
 
 ### Steps Taken
 
+Edit the site.pp file to include the nagios_nrpe module for apps-d and backup-d 
+
+`include nagios_nrpe`
+
+![image](https://github.com/user-attachments/assets/dea95ced-7092-4180-9056-be72baa0d2d3)
+
+
 ***
 
 ### Challenges
