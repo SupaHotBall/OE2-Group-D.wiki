@@ -76,19 +76,37 @@ nagios_service { "check-zombies-nrpe":
 
 ![image](https://github.com/user-attachments/assets/52f9eead-d570-4522-9097-e3cf14aa4e07)
 
-Restart the Nagios server
+Restart both the Nagios server and the nagios-nrpe-server. Restarting Nagios is required because the nagios config.pp file was edited and restarting nrpe server is also required because the nagios cfg file was edited
 
 `sudo systemctl restart nagios4`
+`sudo systemctl restart nagios-nrpe-server`
 
+Once that is done, ensure that the module is applied to the client server
+
+`sudo puppet agent --test`
+
+![image](https://github.com/user-attachments/assets/72c56f86-98d4-423a-8226-14dd4e31c646)
+
+After the server has applied the module configuration, test that the swap command now works from the management server
+
+/usr/lib/nagios/plugins/check_nrpe -H db-d -c check_swap
+
+![image](https://github.com/user-attachments/assets/293a9154-18ba-41cf-8cd1-3ebcd95ccce5)
+
+The configuration changes have been successfully applied because previously neither the check_procs or check_swap commands were defined. 
 
 
 ***
 
 ### Challenges
 
+N/A
+
 ***
 
 ### External Resources
+
+N/A
 
 ***
 
