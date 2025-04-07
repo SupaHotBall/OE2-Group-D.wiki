@@ -27,19 +27,101 @@
 - Documentation includes alert response procedures
 ***
 
-### Steps Taken
+## Steps Taken
 
 **Create slack_plugin in modules**
 
+- Go to `cd /etc/puppletlabs/code/modules/`
+
+- Then do this code:
+```
+sudo mkdir -p slack_plugin/{manifests,files,templates}
+```
+
 ![{0C586C76-F468-45EC-A15D-047B3480A2CB}](https://github.com/user-attachments/assets/46d81870-5de6-40b9-8b8e-190d11f20c40)
+
+**Install the Perl modules libwww-perl libcrypt-ssleay-perl liblwp-protocolhttps-perl**
+
+- Go to `cd ../manifests` and `sudo nano init.pp`
+
+```
+class slack_plugin {
+
+  # Ensure required Perl packages
+  package { ['libwww-perl', 'libcrypt-ssleay-perl', 'liblwp-protocol-https-perl']:
+    ensure => installed,
+  }
+```
+
+![image](https://github.com/user-attachments/assets/862c3541-85d9-4ce3-b33a-6565abfc424f)
+
+**Download the plugin file from https://raw.github.com/tinyspeck/services-examples/master/nagios.pl**
+
+- Go to `cd ../files` and then `sudo wget https://raw.github.com/tinyspeck/services-examples/master/nagios.pl`
+- and the `sudo nano nagios.pl`
+- you have to find your $opt_domain and $opt_token in this website : https://api.slack.com/apps
+- Click Create New App
+- Choose "From scratch"
+- App Name: NagiosAlerts
+- Pick our workspace OE2
+- Then in the left sidebar, click Incoming Webhooks
+- Turn the switch ON (Activate)
+- Scroll down and click Add New Webhook to Workspace
+- Choose group-d channel
+- Click Allow
 
 ![image](https://github.com/user-attachments/assets/68b3bd45-1e28-48f6-9f89-89657ec0fc06)
 
 ![image](https://github.com/user-attachments/assets/ac9ea836-5aae-4a09-922f-c87658f15c51)
 
+- Place 'hook.slack.com' after $opt_domain = 
+- Place 'services/T06LE2NV39R/B06KDUGQK8F/aSecretWebhookTokenHere' after $opt_token =
+
 ![image](https://github.com/user-attachments/assets/f85f01fa-608f-4a46-bc81-5f478c4dbbe9)
 
-![image](https://github.com/user-attachments/assets/58de78b5-1566-4929-8ab5-14e943d014c4)
+**Copy the file to /usr/lib/nagios/plugins and set its permissions to 0755.**
+
+- Go to `cd ../manifests/ and then `sudo nano init.pp`
+
+```
+# Copy the nagios.pl file
+  file { '/usr/lib/nagios/plugins/nagios.pl':
+    ensure  => file,
+    mode    => '0755',
+    owner   => 'root',
+    group   => 'root',
+    source  => 'puppet:///modules/slack_plugin/nagios.pl',
+  }
+```
+
+![image](https://github.com/user-attachments/assets/52a1ddd7-9430-4ac6-a2ea-d472d7d61157)
+
+**Create a file /etc/nagios-plugins/config/slack.cfg with the following contents**
+
+- Go to `cd ../templates/` and `sudo nano slack.cfg.erb`
+
+```
+define command {
+  command_name notify-service-by-slack
+  command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group-d -field \
+HOSTALIAS="$HOSTNAME$" -field SERVICEDESC="$SERVICEDESC$" \
+-field SERVICESTATE="$SERVICESTATE$" -field SERVICEOUTPUT="$SERVICEOUTPUT$" \
+-field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+
+define command {
+  command_name notify-host-by-slack
+  command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group-d -field \
+HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
+-field HOSTOUTPUT="$HOSTOUTPUT$" \
+-field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+```
+
+
+![image](https://github.com/user-attachments/assets/4f43c069-6794-4a48-9a0a-f87441c94550)
+
+
 
 ![image](https://github.com/user-attachments/assets/dfec07b6-06fd-4071-9e60-d5846771f1bc)
 
