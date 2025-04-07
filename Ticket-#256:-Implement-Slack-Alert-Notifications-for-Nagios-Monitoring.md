@@ -76,8 +76,23 @@ class slack_plugin {
 
 - Place 'hook.slack.com' after $opt_domain = 
 - Place 'services/T06LE2NV39R/B06KDUGQK8F/aSecretWebhookTokenHere' after $opt_token =
+- Replace the `POST()`
+```
+use JSON;
 
-![image](https://github.com/user-attachments/assets/f85f01fa-608f-4a46-bc81-5f478c4dbbe9)
+my $json_payload = encode_json({
+  text => "⚠️ Nagios Alert: $event{NOTIFICATIONTYPE}\nHost: $event{HOSTALIAS}\nState: $event{HOSTSTATE}\nOutput: $event{HOSTOUTPUT}"
+});
+
+my $req = HTTP::Request->new(
+  'POST',
+  "https://${opt_domain}/${opt_token}"
+);
+$req->header('Content-Type' => 'application/json');
+$req->content($json_payload);
+```
+
+![image](https://github.com/user-attachments/assets/d02fc25e-f4fd-407f-bbec-a34b350d0d2c)
 
 **Copy the file to /usr/lib/nagios/plugins and set its permissions to 0755.**
 
@@ -104,6 +119,13 @@ class slack_plugin {
 ```
 
 ![image](https://github.com/user-attachments/assets/fc713975-c95d-4122-99d3-3bb682738a0d)
+
+Then do `sudo cp /etc/puppetlabs/code/modules/slack_plugin/files/nagios.pl /usr/lib/nagios/plugins/nagios.pl` and `sudo chmod 755 /usr/lib/nagios/plugins/nagios.pl`
+
+![image](https://github.com/user-attachments/assets/e9a3a445-9371-48e2-9061-eab24a141ae3)
+
+![image](https://github.com/user-attachments/assets/34b11f1d-b812-4480-8a97-e36f2daf9a3f)
+
 
 **Create a file /etc/nagios-plugins/config/slack.cfg with the following contents**
 
@@ -157,9 +179,13 @@ HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
 
 ![image](https://github.com/user-attachments/assets/3dbe2406-26f2-4f3b-a98a-1b816d2c7dcb)
 
+**Apply the Puppet module**
 
+`sudo puppet apply /etc/puppetlabs/code/modules/slack_plugin/manifests/init.pp`
 
+![image (1)](https://github.com/user-attachments/assets/9b3301f6-f663-446e-b350-2708b070a824)
 
+![image (2)](https://github.com/user-attachments/assets/c8b9840f-2e94-4853-a119-0851125e5b23)
 
 
 ***
@@ -173,5 +199,5 @@ HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
 ***
 
 ### Ticket Reference 
-
+https://rt.dataraster.com/Ticket/Display.html?id=256&results=0f1be34fd1a43932f827af2b032dfbe9
 ***
