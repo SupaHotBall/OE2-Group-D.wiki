@@ -71,6 +71,33 @@ nagios_service { "check-zombies-nrpe":
 
 ![image](https://github.com/user-attachments/assets/50bdd85d-4430-4360-a7c7-5276559ba0c4)
 
+**Applying the puppet modules**
+
+- Do `sudo puppet agent --test` in the mgmt server first
+- Restart the nagios4 service in the mgmt server
+
+![image](https://github.com/user-attachments/assets/6090c4d3-1620-42da-8275-218c798b3f38)
+
+- Do `sudo puppet agent --test` again in App, DB and backup server
+
+![image](https://github.com/user-attachments/assets/6404a393-8989-4284-914d-8aaecd37e472)
+
+![image](https://github.com/user-attachments/assets/3ee4008d-07fd-41c5-8f4d-d3f42a3c4209)
+
+![image](https://github.com/user-attachments/assets/773c37c1-3ae8-47d8-9f87-854aed94f9b7)
+
+![image](https://github.com/user-attachments/assets/7d48d6a1-1b0b-40df-b88f-6666baab7934)
+
+
+
+
+
+
+
+
+![image](https://github.com/user-attachments/assets/8ddf27fd-f55d-47d3-8abe-30718be19aed)
+
+
 ***
 
 ### Challenges
