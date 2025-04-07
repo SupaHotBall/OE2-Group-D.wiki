@@ -81,7 +81,7 @@ class slack_plugin {
 
 **Copy the file to /usr/lib/nagios/plugins and set its permissions to 0755.**
 
-- Go to `cd ../manifests/ and then `sudo nano init.pp`
+- Go to `cd ../manifests/` and then `sudo nano init.pp`
 
 ```
 # Copy the nagios.pl file
@@ -92,9 +92,18 @@ class slack_plugin {
     group   => 'root',
     source  => 'puppet:///modules/slack_plugin/nagios.pl',
   }
+
+  # Create the slack.cfg file from template
+  file { '/etc/nagios-plugins/config/slack.cfg':
+    ensure  => file,
+    mode    => '0644',
+    owner   => 'root',
+    group   => 'root',
+    content => template('slack_plugin/slack.cfg.erb'),
+  }
 ```
 
-![image](https://github.com/user-attachments/assets/52a1ddd7-9430-4ac6-a2ea-d472d7d61157)
+![image](https://github.com/user-attachments/assets/fc713975-c95d-4122-99d3-3bb682738a0d)
 
 **Create a file /etc/nagios-plugins/config/slack.cfg with the following contents**
 
@@ -118,12 +127,35 @@ HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
 }
 ```
 
-
 ![image](https://github.com/user-attachments/assets/4f43c069-6794-4a48-9a0a-f87441c94550)
 
+**Configure a Nagios contact**
 
+- Go back to `cd ../manifests/` and `sudo nano init.pp`
 
-![image](https://github.com/user-attachments/assets/dfec07b6-06fd-4071-9e60-d5846771f1bc)
+```
+# Define the Slack contact for Nagios
+  nagios_contact { 'slack':
+    target                      => '/etc/nagios4/conf.d/ppt_contacts.cfg',
+    alias                       => 'Slack',
+    service_notification_period => '24x7',
+    host_notification_period    => '24x7',
+    service_notification_options => 'w,u,c,r',
+    host_notification_options   => 'd,r',
+    service_notification_commands => 'notify-service-by-slack',
+    host_notification_commands => 'notify-host-by-slack',
+    email                       => 'root@localhost',
+  }
+
+  # Define the Slack contact group
+  nagios_contactgroup { 'slackgroup':
+    target  => '/etc/nagios4/conf.d/ppt_contactgroups.cfg',
+    alias   => 'Slack channel',
+    members => 'slack',
+  }
+```
+
+![image](https://github.com/user-attachments/assets/3dbe2406-26f2-4f3b-a98a-1b816d2c7dcb)
 
 
 
