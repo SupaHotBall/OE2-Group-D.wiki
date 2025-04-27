@@ -84,6 +84,41 @@ WantedBy=multi-user.target
 ```
 ![image](https://github.com/user-attachments/assets/7fe559ba-90b4-4721-9447-8d8dc9abd470)
 
+`sudo mkdir -p /var/lib/prometheus/data`
+
+![image](https://github.com/user-attachments/assets/06076921-5412-44e2-af1d-968e7619ceae)`
+
+Create a user and group for Prometheus
+
+`sudo useradd --no-create-home --shell /bin/false prometheus`
+
+Ensure that appropriate ownerships are set
+
+`sudo chown -R prometheus:prometheus /var/lib/prometheus`
+
+![image](https://github.com/user-attachments/assets/deb5c258-20b9-424f-95ef-00c0194938f6)
+
+Reload systemd, start Prometheus and check its status
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start prometheus
+sudo systemctl status prometheus
+```
+
+![image](https://github.com/user-attachments/assets/879a1e9b-706c-4479-903f-46a71ffa7269)
+
+Visit http://13.75.179.26:9090/targets to access the Prometheus dashboard. It should show in this instance, one target
+
+![image](https://github.com/user-attachments/assets/6e5aee9e-c81a-45cf-9068-fc7cfaa64ddf)
+
+Enter a metric name in the text box to view a summary of the collected data for the selected metric
+
+`promhttp_metric_handler_requests_total`
+
+![image](https://github.com/user-attachments/assets/cb6ff11c-6d9c-407d-b1f4-d075b8a85b7f)
+
+
 ***
 
 ### Challenges
@@ -92,8 +127,12 @@ WantedBy=multi-user.target
 
 ### External Resources
 
+N/A
+
 ***
 
 ### Ticket Reference 
+
+https://rt.dataraster.com/Ticket/Display.html?id=270
 
 ***
