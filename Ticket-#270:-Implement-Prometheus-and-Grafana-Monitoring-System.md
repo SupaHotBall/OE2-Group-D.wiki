@@ -57,6 +57,33 @@ Access the Prometheus UI at http://13.75.179.26:9090/
 
 ![image](https://github.com/user-attachments/assets/e3c780cb-bb1b-49d3-b277-84152b68b05e)
 
+Create a systemd service for Prometheus. First, copy the Prometheus files to /usr/local/bin/prometheus
+
+`sudo cp -r . /usr/local/bin/prometheus`
+
+![image](https://github.com/user-attachments/assets/525ba323-5ab0-448a-bb26-f6e4973a57c1)
+
+Then create a service file at /etc/systemd/system/prometheus.service
+
+`sudo nano /etc/systemd/system/prometheus.service`
+
+```
+[Unit]
+Description=Prometheus
+After=network.target
+[Service]
+User=prometheus
+Group=prometheus
+ExecStart=/usr/local/bin/prometheus/prometheus \
+--config.file=/usr/local/bin/prometheus/prometheus.yml \
+--storage.tsdb.path=/var/lib/prometheus/data \
+--web.console.templates=/usr/local/bin/prometheus/consoles
+RestartSec=5s
+[Install]
+WantedBy=multi-user.target
+```
+![image](https://github.com/user-attachments/assets/7fe559ba-90b4-4721-9447-8d8dc9abd470)
+
 ***
 
 ### Challenges
