@@ -118,6 +118,9 @@ Enter a metric name in the text box to view a summary of the collected data for 
 
 ![image](https://github.com/user-attachments/assets/cb6ff11c-6d9c-407d-b1f4-d075b8a85b7f)
 
+Set up a Node Exporter by first downloading Node Exporter onto the backup server
+
+`wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz`
 
 ***
 
