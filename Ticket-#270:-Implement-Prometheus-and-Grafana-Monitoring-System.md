@@ -192,6 +192,15 @@ static_configs:
 
 ![image](https://github.com/user-attachments/assets/f5132504-ef27-436a-b11c-54e2488ac688)
 
+Restart Prometheus after saving the configuration
+
+`sudo systemctl restart prometheus`
+
+![image](https://github.com/user-attachments/assets/356a97fc-c4b8-495c-a6e5-36298e57500d)
+
+Check that the node-exporter target appears in the targets list on the Prometheus page
+
+![image](https://github.com/user-attachments/assets/182d12d8-ece0-4aa3-b402-ef6ba6ca386d)
 
 ***
 
