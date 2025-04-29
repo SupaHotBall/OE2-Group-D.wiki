@@ -136,12 +136,68 @@ Cd into the unpacked directory and run the command ./node_exporter
 
 Copy node_exporter executable into /user/local/bin/
 
-sudo cp node_exporter /usr/local/bin/
+`sudo cp node_exporter /usr/local/bin/`
+
+Create a systemd service f ile to manage the exporter service
+
+`sudo nano /etc/systemd/system/node_exporter.service`
+
+```
+[Unit]
+Description=Node Exporter
+After=network.target
+
+[Service]
+User=nodeuser
+Group=nodeuser
+Type=simple
+ExecStart=/usr/local/bin/node_exporter
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Create a user without the login shell for nodeuser
+
+`sudo useradd --no-create-home --shell /usr/sbin/nologin nodeuser`
+
+Set the permissions
+
+`sudo chown nodeuser:nodeuser /usr/local/bin/node_exporter`
+
+Reload systemd and start node_exporter 
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start node_exporter
+sudo systemctl status node_exporter
+```
+
+![image](https://github.com/user-attachments/assets/21d902ac-770e-4535-b366-ee9d1fe37fff)
+
+Test that the node_exporter service file is running on http://13.75.179.26:9100/
+
+![image](https://github.com/user-attachments/assets/d6067559-e96e-4d68-a494-a9f956d9fea6)
+
+Configure the new target in the prometheus.yml file which can be found at /usr/local/bin/prometheus/prometheus.yml
+Add the following code under the scrape_configs section
+
+```
+- job_name: ’node-exporter’
+static_configs:
+- targets: [’localhost:9100’]
+```
+
+![image](https://github.com/user-attachments/assets/f5132504-ef27-436a-b11c-54e2488ac688)
 
 
 ***
 
 ### Challenges
+
+N/A
 
 ***
 
