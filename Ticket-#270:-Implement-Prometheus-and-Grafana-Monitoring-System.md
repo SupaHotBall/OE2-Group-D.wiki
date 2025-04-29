@@ -122,6 +122,23 @@ Set up a Node Exporter by first downloading Node Exporter onto the backup server
 
 `wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz`
 
+![image](https://github.com/user-attachments/assets/ef0581f9-1352-43af-a87e-295daed9331b)
+
+Unpack the tarbell 
+
+`tar -xzf node_exporter-1.9.1.linux-amd64.tar.gz`
+
+![image](https://github.com/user-attachments/assets/5cef396a-004e-4d6b-9a3a-7a6cc5344c47)
+
+Cd into the unpacked directory and run the command ./node_exporter
+
+![image](https://github.com/user-attachments/assets/0e8b353a-5f81-4334-a071-fc6c80010eb0)
+
+Copy node_exporter executable into /user/local/bin/
+
+sudo cp node_exporter /usr/local/bin/
+
+
 ***
 
 ### Challenges
