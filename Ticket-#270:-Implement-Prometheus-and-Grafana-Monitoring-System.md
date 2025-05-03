@@ -273,6 +273,51 @@ Reload the daemon and restart Prometheus
 
 ![image](https://github.com/user-attachments/assets/d255d2b8-20ca-4231-a1d9-a9b7447984be)
 
+Install and configure Grafana by first installing Grafana dependencies
+
+```
+# Install dependencies
+sudo apt-get install -y apt-transport-https software-properties-common
+# Add Grafana GPG key
+sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+# Add Grafana APT repository
+sudo echo "deb https://packages.grafana.com/oss/deb stable main" \
+| sudo tee -a /etc/apt/sources.list.d/grafana.list
+# Update package list
+sudo apt-get update
+# Install Grafana
+sudo apt-get install grafana
+sudo systemctl start grafana-server
+```
+
+![image](https://github.com/user-attachments/assets/441992c3-0341-460e-b25a-cc9aaf1146c1)
+
+Start and enable Grafana
+
+```
+sudo systemctl enable --now grafana-server
+sudo systemctl status grafana-server
+```
+Ensure that firewall allows incoming TCP traffic from port 3000 which is the default port that Grafana uses
+
+`sudo ufw allow 3000/tcp`
+
+![image](https://github.com/user-attachments/assets/bf1c7098-0a15-408f-9fb0-2b7ab41995b2)
+
+Grafana is located at http://13.75.179.26:3000/login. The username and password by default will both be admin. I have changed the password to the same password that our servers are using
+
+![image](https://github.com/user-attachments/assets/3bf2be0b-226d-4212-8848-13d1c7c5120d)
+
+![image](https://github.com/user-attachments/assets/5b533620-67e2-4c40-a372-c87992d7ac30)
+
+Next go to Connections > Data Sources > Add a data source and select Prometheus. Enter the ip of the prometheus site. Click Save and Test to verify the connection.
+
+![image](https://github.com/user-attachments/assets/c42f8cc0-16cb-4e16-bc15-35cb718dcea2)
+
+![image](https://github.com/user-attachments/assets/81cf97cc-d04f-409e-b8db-22ff7ce33365)
+
+Import the Node Exporter and dashboard
+
 ***
 
 ### Troubleshooting
