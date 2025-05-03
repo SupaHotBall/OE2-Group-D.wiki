@@ -316,7 +316,19 @@ Next go to Connections > Data Sources > Add a data source and select Prometheus.
 
 ![image](https://github.com/user-attachments/assets/81cf97cc-d04f-409e-b8db-22ff7ce33365)
 
-Import the Node Exporter and dashboard
+Import the Node Exporter and dashboard by clicking the + icon to import a dashboard. Then, enter the dashboard ID 1860 and click "Load"
+
+![image](https://github.com/user-attachments/assets/041110f4-1a9a-4a6a-9fa4-9ecb9b795460)
+
+Select Prometheus as the data source and click on Import
+
+![image](https://github.com/user-attachments/assets/e3798dc4-ef32-4355-a59c-38913419d2ce)
+
+Verify that the dashboard and node exporter targets are up
+
+![image](https://github.com/user-attachments/assets/62a1a4b1-fa5c-4859-a287-efdd1f6dcd1a)
+
+![image](https://github.com/user-attachments/assets/258daf6f-46f2-4f9d-a470-eb4a1163e044)
 
 ***
 
