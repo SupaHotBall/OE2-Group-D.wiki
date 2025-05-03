@@ -262,6 +262,17 @@ Check that both rules are correctly defined using Promtool
 
 ![image](https://github.com/user-attachments/assets/d5f44dd0-c724-476a-8259-19c5bb8fca3b)
 
+Add the rules to the prometheus.yml file:
+
+![image](https://github.com/user-attachments/assets/3107f0b3-6bfb-47c1-9ae1-5fbab9d24db5)
+
+Reload the daemon and restart Prometheus
+
+`sudo systemctl daemon-reload`
+`sudo systemctl restart prometheus`
+
+![image](https://github.com/user-attachments/assets/d255d2b8-20ca-4231-a1d9-a9b7447984be)
+
 ***
 
 ### Troubleshooting
@@ -271,8 +282,6 @@ Check that both rules are correctly defined using Promtool
 Did not find expected key error is usually caused by incorrect formatting. The yml file did not have correct indentation, after fixing the formatting of the file and re-running the checking command, the rules have been found
 
 ![image](https://github.com/user-attachments/assets/39fa3b42-b25d-4861-8c87-39bca449c633)
-
-
 
 ***
 
