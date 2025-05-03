@@ -202,11 +202,77 @@ Check that the node-exporter target appears in the targets list on the Prometheu
 
 ![image](https://github.com/user-attachments/assets/182d12d8-ece0-4aa3-b402-ef6ba6ca386d)
 
+Add rule groups to Prometheus in the same directory that the prometheus.yml file is located and create 2 new files (rule1.yml, rule2.yml):
+
+![image](https://github.com/user-attachments/assets/8f72f51a-f85a-43a8-8012-59af8a7b8db3)
+
+rule1.yml:
+
+```
+groups:
+  - name: record-rules
+    interval: 30s
+    rules:
+      - record: node_memory_MemFree_in_percent
+        expr: 100 - (100 * node_memory_MemFree_bytes / node_memory_MemTotal_bytes)
+        labels:
+          team: backend
+
+  - name: alert-rules
+    interval: 30s
+    rules:
+      - alert: InstanceDown
+        expr: instance:up == 0
+        for: 1m
+        labels:
+          severity: warning
+          team: infrastructure
+        annotations:
+          summary: "Instance [{{ $labels.instance }}] down"
+          description: "[{{ $labels.instance }}] of [{{ $labels.job }}] has been down for more than 1 minute."
+
+```
+
+rule2.yml:
+
+```
+groups:
+  - name: example-rules
+    interval: 30s
+    rules:
+      - record: job:http_inprogress_requests:sum
+        expr: sum(http_inprogress_requests) by (job)
+        labels:
+          team: backend
+
+      - alert: HighCPULoad
+        expr: instance:node_cpu_utilization:rate5m > 0.85
+        for: 10m
+        labels:
+          severity: warning
+          team: infrastructure
+        annotations:
+          summary: "High CPU load on {{ $labels.instance }}"
+          description: "CPU usage is above 85% for more than 10 minutes."
+
+```
+Check that both rules are correctly defined using Promtool
+
+`sudo ./promtool check rules rule1.yml`
+
+![image](https://github.com/user-attachments/assets/d5f44dd0-c724-476a-8259-19c5bb8fca3b)
+
 ***
 
-### Challenges
+### Troubleshooting
 
-N/A
+![image](https://github.com/user-attachments/assets/fdbd6364-0e74-42a7-9e38-2c6c888dcc69)
+
+Did not find expected key error is usually caused by incorrect formatting. The yml file did not have correct indentation, after fixing the formatting of the file and re-running the checking command, the rules have been found
+
+![image](https://github.com/user-attachments/assets/39fa3b42-b25d-4861-8c87-39bca449c633)
+
+
 
 ***
 
