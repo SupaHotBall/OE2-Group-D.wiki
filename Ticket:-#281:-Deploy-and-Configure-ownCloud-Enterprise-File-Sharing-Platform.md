@@ -37,6 +37,21 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 
 ![{CB5C5825-A169-4390-B25E-3DA4F24290A6}](https://github.com/user-attachments/assets/4836b637-c556-45f8-958d-da0c40e93106)
 
+**On the Application Server Install MySQL client (required for ownCloud setup):**
+
+![{38E008A1-688D-432B-9766-D46D8BBEAF5C}](https://github.com/user-attachments/assets/0d850440-d7eb-4633-93db-5ffc3d29f731)
+
+![{F3DBDAC6-FD76-4667-B45F-F98C78A75599}](https://github.com/user-attachments/assets/92382d6a-adbd-4ace-b10a-ce17ba2e51a8)
+
+**Test remote database connection:**
+
+![{DD11977F-D954-4C33-8D97-A09139606743}](https://github.com/user-attachments/assets/bcb9ffd0-d26e-447b-a433-91ba526a96ac)
+
+**Verify connection:**
+
+![{2D7831A2-1615-435A-A434-6168E2EBB8F4}](https://github.com/user-attachments/assets/7e9b3e9e-e054-4895-9b01-5a57d2a7d6dc)
+
+
 
 
 ***
