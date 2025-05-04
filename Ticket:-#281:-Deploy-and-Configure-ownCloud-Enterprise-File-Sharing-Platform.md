@@ -160,8 +160,22 @@ sudo apt install apache2
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-
 ```
+
+**Install required Apache modules:**
+
+`sudo a2enmod ssl headers env rewrite dir mime setenvif`
+
+**Enable site and restart Apache:**
+
+`# Disable default site
+sudo a2dissite 000-default.conf`
+
+`# Enable owncloud config
+sudo a2ensite owncloud.conf`
+
+`# Restart Apache
+sudo systemctl restart apache2`
 
 
 
