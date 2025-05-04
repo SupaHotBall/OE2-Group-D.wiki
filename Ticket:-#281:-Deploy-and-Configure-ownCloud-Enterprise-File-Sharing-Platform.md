@@ -51,6 +51,10 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 
 ![{2D7831A2-1615-435A-A434-6168E2EBB8F4}](https://github.com/user-attachments/assets/7e9b3e9e-e054-4895-9b01-5a57d2a7d6dc)
 
+**Add PHP repository and update packages:**
+
+![{9F6DB073-050F-4A51-883D-039335C9B5D8}](https://github.com/user-attachments/assets/f96bdff3-0c32-4141-ab2b-72e3cb70fb4f)
+
 
 
 
