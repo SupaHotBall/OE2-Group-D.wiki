@@ -166,22 +166,33 @@ sudo apt install apache2
 
 `sudo a2enmod ssl headers env rewrite dir mime setenvif`
 
+![{B0AAF97F-9122-47F3-AF4A-B3C8DA303421}](https://github.com/user-attachments/assets/d1333972-ccf3-4103-8fdf-c6d12e816718)
+
 **Enable site and restart Apache:**
 
-`# Disable default site
-sudo a2dissite 000-default.conf`
+`# Disable default site`
+`sudo a2dissite 000-default.conf`
 
-`# Enable owncloud config
-sudo a2ensite owncloud.conf`
+`# Enable owncloud config`
+`sudo a2ensite owncloud.conf`
 
-`# Restart Apache
-sudo systemctl restart apache2`
+`# Restart Apache`
+`sudo systemctl restart apache2`
 
+### Step 6: Final ownCloud Setup
 
+**Access ownCloud in browser:**
 
+### Account username is Admin and password is our server password.
+### And the database configuration is the same as the lab 10.1
 
+**Complete the setup wizard:**
 
+![{9E187FCD-485C-4B9D-A951-576B52F166B4}](https://github.com/user-attachments/assets/97807a20-4963-4843-b7a9-a7a0a97b78a7)
 
+**Configure trusted domains:**
+
+![{86DD8E2B-F894-46A4-A966-5561C2D4B279}](https://github.com/user-attachments/assets/99a95659-68f6-443e-966e-975981b07797)
 
 
 
@@ -189,13 +200,13 @@ sudo systemctl restart apache2`
 ***
 
 ### Challenges
-
+N/A
 ***
 
 ### External Resources
-
+N/A
 ***
 
 ### Ticket Reference 
-
+https://rt.dataraster.com/Ticket/Display.html?id=281
 ***
