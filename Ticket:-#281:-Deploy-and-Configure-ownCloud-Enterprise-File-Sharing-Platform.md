@@ -58,6 +58,16 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 
 **Install PHP 7.4 and required extensions:**
 
+- Code: 
+
+```
+sudo apt install php7.4 libapache2-mod-php7.4 php7.4-common \
+php7.4-mbstring php7.4-xmlrpc php7.4-soap php7.4-apcu \
+php7.4-smbclient php7.4-ldap php7.4-redis php7.4-gd \
+php7.4-xml php7.4-intl php7.4-json php7.4-imagick \
+php7.4-zip php7.4-mysql php7.4-curl php7.4-bz2 php7.4-gmp
+```
+
 ![{F0392401-742F-409A-B97A-07E9550AA41E}](https://github.com/user-attachments/assets/45c0ba20-51c7-441e-ab69-5d1134f63783)
 
 ![{8FB6E91A-03C8-4FA5-8E25-D682FF46E92B}](https://github.com/user-attachments/assets/97efc9f1-79b0-4157-abb9-71c452b67795)
@@ -68,6 +78,8 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 
 
 **Verify PHP version:**
+
+![{EBD813BF-E378-431C-86CD-D5347A21178B}](https://github.com/user-attachments/assets/5c6a2344-3218-47d8-9d19-40b6bea707cb)
 
 
 
