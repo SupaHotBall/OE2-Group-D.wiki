@@ -56,6 +56,28 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 ![{9F6DB073-050F-4A51-883D-039335C9B5D8}](https://github.com/user-attachments/assets/f96bdff3-0c32-4141-ab2b-72e3cb70fb4f)
 
 
+**Install PHP 7.4 and required extensions:**
+
+![{F0392401-742F-409A-B97A-07E9550AA41E}](https://github.com/user-attachments/assets/45c0ba20-51c7-441e-ab69-5d1134f63783)
+
+![{8FB6E91A-03C8-4FA5-8E25-D682FF46E92B}](https://github.com/user-attachments/assets/97efc9f1-79b0-4157-abb9-71c452b67795)
+
+**Set memory limit to 512M:**
+
+![{855C2C65-7906-4CCF-AA2B-E3E7D2FB9C3D}](https://github.com/user-attachments/assets/4d08f179-269e-421d-8df8-318c302dd2b8)
+
+
+**Verify PHP version:**
+
+
+
+
+**If PHP 7.4 isn’t default, configure it:**
+
+
+
+
+
 
 
 ***
