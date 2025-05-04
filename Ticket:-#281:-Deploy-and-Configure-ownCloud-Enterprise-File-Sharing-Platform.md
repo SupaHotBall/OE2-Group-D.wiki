@@ -106,6 +106,62 @@ sudo apt install apache2
 
 ![{CE4C2B03-F046-4A32-BB1A-B17DB31F98C0}](https://github.com/user-attachments/assets/97e51608-c6fa-45b2-8ecc-33d14fb7a0cf)
 
+**Enable required modules**
+
+![{90D44CC2-B0D4-4E45-A749-6A2B79C5B530}](https://github.com/user-attachments/assets/96ce3254-eff9-4e05-b20e-03ab8d2198d6)
+
+**Verify Apache2 is running**
+
+![{BC5E94F9-AFD8-4AA4-905C-86E35A7917F4}](https://github.com/user-attachments/assets/ff2ce392-8fed-4c46-bc32-d064a4fa7479)
+
+
+### Step 4: ownCloud Installation
+
+**Add ownCloud repository for Ubuntu 22.04:**
+
+![{60E4D8F3-601A-4129-8DE3-1C6BD6306EF7}](https://github.com/user-attachments/assets/9c8ca924-8f4e-4b56-b6e0-1de7d327b6a7)
+
+**Add repository key:**
+
+![{727EAA91-44E3-44A0-872C-3EEBB1F880D8}](https://github.com/user-attachments/assets/bb7c615d-585f-4ca8-b5eb-0a6255a19c9f)
+
+**Update and install ownCloud:**
+
+![{AD1E5E6F-FE72-4BAB-9740-BC1526FEC7CD}](https://github.com/user-attachments/assets/92681aa4-c555-4cba-8c41-4cf8ed57abe3)
+
+### Step 5: Apache Configuration for ownCloud
+
+**Create configuration file:**
+
+`sudo nano /etc/apache2/sites-available/owncloud.conf`
+
+**Add this secure configuration**
+
+```
+<VirtualHost *:80>
+    ServerName group-f.op-bit.nz
+    DocumentRoot /var/www/owncloud
+
+    <Directory /var/www/owncloud>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+        DirectoryIndex index.php
+        FallbackResource /index.php
+
+        <IfModule mod_dav.c>
+            Dav off
+        </IfModule>
+
+        SetEnv HOME /var/www/owncloud
+        SetEnv HTTP_HOME /var/www/owncloud
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+```
 
 
 
