@@ -51,6 +51,9 @@ owncloud. To achieve this step, execute the following MySQL commands (replace va
 
 ![{2D7831A2-1615-435A-A434-6168E2EBB8F4}](https://github.com/user-attachments/assets/7e9b3e9e-e054-4895-9b01-5a57d2a7d6dc)
 
+
+## Step 2: PHP 8.1 Installation
+
 **Add PHP repository and update packages:**
 
 ![{9F6DB073-050F-4A51-883D-039335C9B5D8}](https://github.com/user-attachments/assets/f96bdff3-0c32-4141-ab2b-72e3cb70fb4f)
@@ -82,9 +85,30 @@ php7.4-zip php7.4-mysql php7.4-curl php7.4-bz2 php7.4-gmp
 ![{EBD813BF-E378-431C-86CD-D5347A21178B}](https://github.com/user-attachments/assets/5c6a2344-3218-47d8-9d19-40b6bea707cb)
 
 
+## Step 3: Apache Web Server Configuration
+
+**If you don’t already have this, install Apache:**
+
+- Code: 
+
+```
+sudo apt install apache2
+```
+
+### Warning !!!
+**Run this first:**
+
+`sudo ufw allow OpenSSH`
+
+### If you don’t allow OpenSSH before you do the configure firewall, you risk locking yourself out of the server (i.e., PuTTY can't connect anymore).
+
+**Configure firewall:**
+
+![{CE4C2B03-F046-4A32-BB1A-B17DB31F98C0}](https://github.com/user-attachments/assets/97e51608-c6fa-45b2-8ecc-33d14fb7a0cf)
 
 
-**If PHP 7.4 isn’t default, configure it:**
+
+
 
 
 
