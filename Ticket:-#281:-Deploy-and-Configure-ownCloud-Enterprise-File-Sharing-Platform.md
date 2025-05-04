@@ -19,6 +19,26 @@
 
 ### Steps Taken
 
+**Log in to MySQL and create the ownCloud database:**
+
+- Code : 
+
+```
+sudo mysql -u root -p
+```
+
+![{2247B212-B3D6-4B70-9BBA-25F117A6CE26}](https://github.com/user-attachments/assets/a1dd9ab6-fb00-4bce-9844-94f2305eb832)
+
+
+**Create a dedicated database for ownCloud to use. We will name the database owncloud for clarity. Then, create a
+separate MySQL user account to manage the newly created database. Creating one-function databases and accounts
+is a good idea from a management and security standpoint. As with the naming of the database, choose a username
+owncloud. To achieve this step, execute the following MySQL commands (replace values as needed):**
+
+![{CB5C5825-A169-4390-B25E-3DA4F24290A6}](https://github.com/user-attachments/assets/4836b637-c556-45f8-958d-da0c40e93106)
+
+
+
 ***
 
 ### Challenges
