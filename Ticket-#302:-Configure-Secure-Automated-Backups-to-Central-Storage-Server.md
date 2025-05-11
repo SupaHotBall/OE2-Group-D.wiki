@@ -116,8 +116,7 @@ Then run `sudo /usr/local/bin/backup-mgmt.sh`
 
 Once the script has ran, it should have shown that the data has transferred over
 
-![Uploading image.png…]()
-
+![image](https://github.com/user-attachments/assets/5d8128fb-253f-45a7-bfe1-9aeb6f77c606)
 
 ***
 
