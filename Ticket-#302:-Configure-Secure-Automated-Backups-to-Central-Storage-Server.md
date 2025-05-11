@@ -118,6 +118,11 @@ Once the script has ran, it should have shown that the data has transferred over
 
 ![image](https://github.com/user-attachments/assets/5d8128fb-253f-45a7-bfe1-9aeb6f77c606)
 
+Ssh into the offsite backup server to ensure that the files have been copied over
+
+![image](https://github.com/user-attachments/assets/6fcb4eab-0cf8-45d5-93a2-d7daedc9a7f6)
+
+
 ***
 
 ### Challenges
