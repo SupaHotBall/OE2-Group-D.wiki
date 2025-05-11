@@ -53,6 +53,30 @@
 
 ### Steps Taken
 
+Access the offsite backup server at 20.40.64.18 and change the credentials
+
+![image](https://github.com/user-attachments/assets/39c6c87e-19f8-409b-a166-65f1d8eb1cbd)
+
+Change the password 
+`passwd`
+
+![image](https://github.com/user-attachments/assets/5c7cd0b8-78c6-423c-9ea4-c85d75e8dc89)
+
+Create the directory structure
+`mkdir -p ~/mgmt ~/app ~/db ~/backup`
+
+![image](https://github.com/user-attachments/assets/169d58dd-8af7-4ffd-bfbf-dc3c720da442)
+
+Generate an SSH keypair
+
+`ssh-keygen -t rsa -b 4096 -C "backup@group-d`
+
+Save the keys in the default locations and leave the passphrase empty by hitting enter
+
+![image](https://github.com/user-attachments/assets/90cd81b4-6292-4451-b5f5-3a63f14af038)
+
+
+
 ***
 
 ### Challenges
