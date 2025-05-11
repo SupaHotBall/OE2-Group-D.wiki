@@ -5,7 +5,6 @@
 * Change default password (p@ssword@oe2) immediately
 * Create organized directory structure (e.g., /home/group-x/{mgmt,app,db,backup})
 
-
 - Secure Authentication
 * Generate SSH key pairs on each source server
 * Deploy public keys to offsite backup server's authorized_keys
@@ -87,6 +86,37 @@ SSH into the offsite backup server from each source server to verify they can co
 
 ![image](https://github.com/user-attachments/assets/c59e5ee1-bb1e-4700-8276-6db78aee2544)
 
+Create separate directories in /etc/ in each source server to store the private key because it will be automated by a Puppet module and Puppet managed cron jobs run as root
+
+```
+sudo mkdir -p /etc/backup/.ssh
+sudo cp /home/group-d/.ssh/id_rsa /etc/backup/.ssh/
+sudo chmod 600 /etc/backup/.ssh/id_rsa
+sudo chown root:root /etc/backup/.ssh/id_rsa
+```
+![image](https://github.com/user-attachments/assets/6fdd852d-7af0-4256-98f8-f76dd09bce79)
+
+Create a backup script which stores critical files on the off site backup server. In this case in the mgmt server, it's important system config files and puppet files
+
+```
+#!/bin/bash
+
+KEY="/etc/backup/.ssh/id_rsa"
+DEST="group-d@20.40.64.18:/home/group-d/mgmt/"
+PUPPET_DIRS="/etc/puppetlabs/puppet /etc/puppetlabs/code/modules"
+SYSTEM_CONFIGS="/etc/cron.d /etc/fstab /etc/ssh /etc/sudoers /etc/sudoers.d /etc/hostname /etc/hosts /etc/netplan"
+
+rsync -avz -e "ssh -i $KEY" $PUPPET_DIRS $SYSTEM_CONFIGS "$DEST"
+echo "[$(date)] Mgmt backup completed." >> /var/log/backup-mgmt.log
+```
+![image](https://github.com/user-attachments/assets/537664e8-cf89-40de-8b07-6cafadd953b4)
+
+Run `sudo chmod +x /usr/local/bin/backup-mgmt.sh` to ensure that correct permissions are enabled so that the script can be run for testing
+Then run `sudo /usr/local/bin/backup-mgmt.sh`
+
+Once the script has ran, it should have shown that the data has transferred over
+
+![Uploading image.png…]()
 
 
 ***
