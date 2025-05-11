@@ -88,6 +88,7 @@ SSH into the offsite backup server from each source server to verify they can co
 ![image](https://github.com/user-attachments/assets/c59e5ee1-bb1e-4700-8276-6db78aee2544)
 
 
+
 ***
 
 ### Challenges
