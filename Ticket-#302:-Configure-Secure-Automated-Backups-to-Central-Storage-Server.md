@@ -67,14 +67,25 @@ Create the directory structure
 
 ![image](https://github.com/user-attachments/assets/169d58dd-8af7-4ffd-bfbf-dc3c720da442)
 
-Generate an SSH keypair
+Generate an SSH keypair for each source server (mgmt, apps etc.)
 
-`ssh-keygen -t rsa -b 4096 -C "backup@group-d`
+`ssh-keygen -t rsa -b 4096 -C "backup@group-d"` 
 
 Save the keys in the default locations and leave the passphrase empty by hitting enter
 
-![image](https://github.com/user-attachments/assets/90cd81b4-6292-4451-b5f5-3a63f14af038)
+![image](https://github.com/user-attachments/assets/cb7d97eb-1c39-40dc-b0e7-5b3c589a8810)
 
+Add the public key to the authorized keys on the offsite backup server
+
+`cat ~/.ssh/id_rsa.pub | ssh group-d@20.40.64.18 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`
+
+![image](https://github.com/user-attachments/assets/3ba65cd6-1c62-442d-9b75-dfffde83ce3f)
+
+SSH into the offsite backup server from each source server to verify they can connect passwordless to the offsite backup server
+
+`ssh group-d@20.40.64.18`
+
+![image](https://github.com/user-attachments/assets/c59e5ee1-bb1e-4700-8276-6db78aee2544)
 
 
 ***
