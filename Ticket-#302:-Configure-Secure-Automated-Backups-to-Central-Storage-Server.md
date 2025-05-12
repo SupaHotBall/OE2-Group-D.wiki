@@ -148,6 +148,40 @@ echo "[$(date)] App server ownCloud backup completed." >> /var/log/backup-app.lo
 ```
 ![image](https://github.com/user-attachments/assets/6939e408-d97e-4ea5-bf10-5a1693613316)
 
+backup-backup.sh:
+
+```
+#!/bin/bash
+
+KEY="/etc/backup/.ssh/id_rsa"
+DEST="group-d@20.40.64.18:/home/group-d/backup/"
+
+PROMETHEUS_DIR="/usr/local/bin/prometheus/"
+PROMETHEUS_SERVICE="/etc/systemd/system/prometheus.service"
+
+NODE_EXPORTER_BIN="/usr/local/bin/node_exporter"
+NODE_EXPORTER_SERVICE="/etc/systemd/system/node_exporter.service"
+
+GRAFANA_CONFIG="/etc/grafana/"
+GRAFANA_DATA="/var/lib/grafana/"
+
+SYSTEM_CONFIG="/etc/hostname /etc/hosts /etc/fstab /etc/netplan /etc/ssh /etc/sudoers /etc/sudoers.d"
+
+rsync -avz -e "ssh -i $KEY" \
+$PROMETHEUS_DIR \
+$PROMETHEUS_SERVICE \
+$NODE_EXPORTER_BIN \
+$NODE_EXPORTER_SERVICE \
+$GRAFANA_CONFIG \
+$GRAFANA_DATA \
+$SYSTEM_CONFIG \
+"$DEST"
+
+echo "[$(date)] Backup server Prometheus + Grafana backup completed." >> /var/log/backup-backup.log
+```
+
+![image](https://github.com/user-attachments/assets/c97105c9-98ba-40c0-83b6-6c7aa621482e)
+
 ***
 
 ### Challenges
