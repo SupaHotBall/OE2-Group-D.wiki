@@ -98,6 +98,8 @@ sudo chown root:root /etc/backup/.ssh/id_rsa
 
 Create a backup script which stores critical files on the off site backup server. In this case in the mgmt server, it's important system config files and puppet files
 
+`sudo nano /usr/local/bin/backup-mgmt.sh`
+
 ```
 #!/bin/bash
 
@@ -122,6 +124,29 @@ Ssh into the offsite backup server to ensure that the files have been copied ove
 
 ![image](https://github.com/user-attachments/assets/6fcb4eab-0cf8-45d5-93a2-d7daedc9a7f6)
 
+Repeat the same steps starting from moving the private keys to /etc/backup for apps, backup and db servers. The backup scripts will differ between them
+
+backup-apps.sh:
+
+```
+#!/bin/bash
+
+KEY="/etc/backup/.ssh/id_rsa"
+DEST="group-d@20.40.64.18:/home/group-d/apps/"
+
+OWNCLOUD_CONFIG="/var/www/owncloud/config"
+OWNCLOUD_DATA="/var/www/owncloud/data"
+APACHE_SITE="/etc/apache2/sites-available/owncloud.conf"
+
+rsync -avz -e "ssh -i $KEY" \
+$OWNCLOUD_CONFIG \
+$OWNCLOUD_DATA \
+$APACHE_SITE \
+"$DEST"
+
+echo "[$(date)] App server ownCloud backup completed." >> /var/log/backup-app.log
+```
+![image](https://github.com/user-attachments/assets/6939e408-d97e-4ea5-bf10-5a1693613316)
 
 ***
 
