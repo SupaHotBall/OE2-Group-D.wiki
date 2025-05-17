@@ -184,6 +184,47 @@ echo "[$(date)] Backup server Prometheus + Grafana backup completed." >> /var/lo
 
 ***
 
+Now that it's been verified that the backup scripts work, create a puppet module in the management server to begin the automation process of the backup scripts
+
+`sudo mkdir -p /etc/puppetlabs/code/modules/backup/{manifests,files,templates}`
+
+![image](https://github.com/user-attachments/assets/6dc60441-7032-4dea-bd9a-821a1065e10a)
+
+Ensure that the scripts are copied into the files directory of the backup module
+
+![image](https://github.com/user-attachments/assets/3f4403af-1dbe-4ffc-8984-a57c6ad72695)
+
+Copied all scripts and keys into `files/`:
+    - `id_rsa`, `id_rsa.pub`
+    - `backup-mgmt.sh`
+    - `backup-apps.sh`
+    - `backup-backup.sh`
+
+Configured `init.pp` to:
+    - Deploy proper script based on hostname
+    - Install SSH keys
+    - Create 4x daily cron jobs
+
+Updated `site.pp` to include the `backup` module for:
+    - `mgmt-d`
+    - `apps-d`
+    - `backup-d`
+
+Applied Puppet on all source servers using:
+
+    ```bash
+    sudo puppet agent -t
+    ```
+
+    ✅ Verified:
+    - SSH keys deployed
+    - Scripts installed to `/usr/local/bin/`
+    - Cron jobs created (2am, 8am, 2pm, 8pm)
+    - Passwordless SSH and file transfers confirmed
+
+![image](https://github.com/user-attachments/assets/9095a633-1521-48a9-9e55-6c9b50502de3)
+
+
 ### Challenges
 
 ***
