@@ -310,6 +310,21 @@ Applied Puppet on all source servers using:
 
 ![image](https://github.com/user-attachments/assets/9095a633-1521-48a9-9e55-6c9b50502de3)
 
+Configure logrotate by adding it to the init configuration 
+
+```
+file { '/etc/logrotate.d/backup':
+  ensure  => file,
+  owner   => 'root',
+  group   => 'root',
+  mode    => '0644',
+  content => "/var/log/backup-*.log {\n    daily\n    rotate 14\n    compress\n    missingok\n    notifempty\n    create 640 root adm\n}\n",
+}
+```
+
+Then apply it to all servers with sudo puppet agent --test
+
+![image](https://github.com/user-attachments/assets/36787a6a-8abd-4723-a2a2-966ccc8c9d78)
 
 ### Challenges
 
