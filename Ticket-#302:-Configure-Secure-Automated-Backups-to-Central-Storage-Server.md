@@ -205,6 +205,92 @@ Configured `init.pp` to:
     - Install SSH keys
     - Create 4x daily cron jobs
 
+init.pp file configuration
+
+```
+class backup {
+
+  # Create SSH directory and deploy keys
+  file { '/etc/backup/.ssh':
+    ensure => directory,
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0700',
+  }
+
+  file { '/etc/backup/.ssh/id_rsa':
+    source => 'puppet:///modules/backup/id_rsa',
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0600',
+  }
+
+  file { '/etc/backup/.ssh/id_rsa.pub':
+    source => 'puppet:///modules/backup/id_rsa.pub',
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0644',
+  }
+
+  # Mgmt server configuration
+  if $::hostname == 'mgmt-d' {
+    file { '/usr/local/bin/backup-mgmt.sh':
+      source => 'puppet:///modules/backup/backup-mgmt.sh',
+      owner  => 'root',
+      group  => 'root',
+      mode   => '0755',
+    }
+
+    cron { ['mgmt-2am','mgmt-8am','mgmt-2pm','mgmt-8pm']:
+      ensure  => present,
+      command => '/usr/local/bin/backup-mgmt.sh',
+      user    => 'root',
+      hour    => ['2', '8', '14', '20'],
+      minute  => '0',
+    }
+  }
+
+  # Backup server configuration
+  if $::hostname == 'backup-d' {
+    file { '/usr/local/bin/backup-backup.sh':
+      source => 'puppet:///modules/backup/backup-backup.sh',
+      owner  => 'root',
+      group  => 'root',
+      mode   => '0755',
+    }
+
+    cron { ['backup-2am','backup-8am','backup-2pm','backup-8pm']:
+      ensure  => present,
+      command => '/usr/local/bin/backup-backup.sh',
+      user    => 'root',
+      hour    => ['2', '8', '14', '20'],
+      minute  => '5',
+    }
+  }
+
+  # Apps server configuration
+  if $::hostname == 'apps-d' {
+    file { '/usr/local/bin/backup-apps.sh':
+      source => 'puppet:///modules/backup/backup-apps.sh',
+      owner  => 'root',
+      group  => 'root',
+      mode   => '0755',
+    }
+
+    cron { ['apps-2am','apps-8am','apps-2pm','apps-8pm']:
+      ensure  => present,
+      command => '/usr/local/bin/backup-apps.sh',
+      user    => 'root',
+      hour    => ['2', '8', '14', '20'],
+      minute  => '10',
+    }
+  }
+
+}
+
+```
+![image](https://github.com/user-attachments/assets/6583376d-3201-4293-a4a2-b9e1a913eeaa)
+
 Updated `site.pp` to include the `backup` module for:
     - `mgmt-d`
     - `apps-d`
