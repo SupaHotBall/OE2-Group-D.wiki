@@ -99,6 +99,19 @@ sudo chown -R root:root /etc/puppetlabs/code/modules
 sudo chmod -R 644 /etc/puppetlabs/code/modules
 ```
 
+## ✅ Summary Table
+
+| Task                        | Command Example                                                                 |
+|-----------------------------|----------------------------------------------------------------------------------|
+| SSH into backup server      | `ssh group-d@20.40.64.18`                                                        |
+| View backups                | `ls -lh ~/mgmt`                                                                  |
+| Transfer files via `scp`    | `scp -r group-d@20.40.64.18:/home/group-d/... /etc/...`                          |
+| Transfer files via `rsync`  | `sudo rsync -avz -e "ssh" group-d@20.40.64.18:/home/group-d/... /etc/...`       |
+| Retrieve DB dump            | `scp group-d@20.40.64.18:/home/group-d/db/db-backup.sql ~/`                     |
+| Restore MariaDB database    | `mysql -u root -p < ~/db-backup.sql`                                            |
+| Fix permissions             | `sudo chown -R root:root ...` <br> `sudo chmod -R 644 ...`                      |
+
+> ⚠️ Always verify restored files before applying them to a live environment.
 
 
 
