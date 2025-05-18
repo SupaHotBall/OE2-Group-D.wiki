@@ -353,9 +353,13 @@ Then apply it to all servers with sudo puppet agent --test
 
 ### Challenges
 
+N/A
+
 ***
 
 ### External Resources
+
+N/A
 
 ***
 
