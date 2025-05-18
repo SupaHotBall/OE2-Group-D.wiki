@@ -46,3 +46,30 @@ Backups are triggered by cron jobs and executed via Puppet.
 - MariaDB backup file:
   ```bash
   mysqldump --all-databases --add-drop-table > /tmp/db-backup.sql
+
+## 🔁 Restore Procedures
+
+This section outlines how to restore files or data from the offsite backup server (`20.40.64.18`).
+
+---
+
+### 1️⃣ SSH into the Offsite Backup Server
+
+Start by connecting to the server:
+
+```bash
+
+ssh group-d@20.40.64.18
+
+### 2️⃣ Navigate to the Appropriate Backup Directory
+
+cd ~/mgmt     # Management server files
+cd ~/apps     # ownCloud files
+cd ~/db       # MariaDB SQL dumps
+cd ~/backup   # Monitoring (Prometheus, Grafana)
+
+Use `ls -lh` to browse contents
+
+### 3️⃣ Transfer Files to the Source Server
+
+
