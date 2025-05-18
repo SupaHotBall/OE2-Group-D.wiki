@@ -72,4 +72,13 @@ Use `ls -lh` to browse contents
 
 ### 3️⃣ Transfer Files to the Source Server
 
+Using scp - Example for restoring Puppet configs to the management server:
+
+`scp -r group-d@20.40.64.18:/home/group-d/mgmt/etc/puppetlabs/code/modules /etc/puppetlabs/code/`
+
+Using rsync - More efficient for large/recursive transfers
+
+`sudo rsync -avz -e "ssh" group-d@20.40.64.18:/home/group-d/mgmt/etc/puppetlabs/code/modules /etc/puppetlabs/code/`
+
+
 
