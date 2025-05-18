@@ -59,6 +59,47 @@ Requirements:
 
 ![image](https://github.com/user-attachments/assets/6cc11135-cd5a-4f00-9c26-4c022a19fd71)
 
+**Step 7.1: Edit the Apache SSL config**
+
+Open the Let’s Encrypt SSL file that was generated:
+
+- Command: `sudo nano /etc/apache2/sites-available/owncloud-le-ssl.conf`
+
+update the following:
+
+```
+<IfModule mod_ssl.c>
+  <VirtualHost *:443>
+    ServerName group-d.op-bit.nz
+
+    DocumentRoot /var/www/owncloud
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/group-d.op-bit.nz/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/group-d.op-bit.nz/privkey.pem
+
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
+  </VirtualHost>
+</IfModule>
+```
+
+![image](https://github.com/user-attachments/assets/a299f6dd-e17c-441f-905e-71b9fc9f38eb)
+
+**Step 7.2: Enable headers module**
+
+- Command: `sudo a2enmod headers`
+
+![image](https://github.com/user-attachments/assets/05043295-183b-45c7-90f0-1486e1b7f68b)
+
+**Step 7.3: Restart Apache**
+
+- Command: `sudo systemctl restart apache2`
+
+**Step 8: Final Browser Test**
+
+![image](https://github.com/user-attachments/assets/59edb67e-0c5c-4785-a355-257776b7712b)
+
 
 
 
