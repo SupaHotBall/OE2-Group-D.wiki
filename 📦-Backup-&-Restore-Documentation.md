@@ -1,0 +1,48 @@
+## 🕓 Backup Schedule
+
+All servers perform automated backups **4 times daily** using Puppet-managed cron jobs.
+
+| Time (UTC) | Description        |
+|------------|--------------------|
+| `02:10`    | Early morning run  |
+| `08:10`    | Morning run        |
+| `14:10`    | Afternoon run      |
+| `20:10`    | Evening run        |
+
+Backups are triggered by cron jobs and executed via Puppet.
+
+---
+
+## 📁 Data Locations
+
+### 🔧 Management Server (`mgmt-d`)
+- `/etc/puppetlabs/puppet`
+- `/etc/puppetlabs/code/modules`
+- `/etc/cron.d`
+- `/etc/fstab`
+- `/etc/ssh`
+- `/etc/sudoers`
+- `/etc/hostname`
+- `/etc/hosts`
+- `/etc/netplan`
+
+### ☁️ Apps Server (`apps-d`)
+- `/var/www/owncloud/config`
+- `/var/www/owncloud/data`
+- `/etc/apache2/sites-available/owncloud.conf`
+
+### 📊 Backup Server (`backup-d`)
+- `/usr/local/bin/prometheus/`
+- `/etc/systemd/system/prometheus.service`
+- `/usr/local/bin/node_exporter`
+- `/etc/systemd/system/node_exporter.service`
+- `/etc/grafana/`
+- `/var/lib/grafana/`
+- `/etc/hostname`
+- `/etc/hosts`
+- `/etc/netplan`
+
+### 🛢️ Database Server (`db-d`)
+- MariaDB backup file:
+  ```bash
+  mysqldump --all-databases --add-drop-table > /tmp/db-backup.sql
