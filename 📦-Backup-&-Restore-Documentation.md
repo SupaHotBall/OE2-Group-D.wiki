@@ -80,5 +80,26 @@ Using rsync - More efficient for large/recursive transfers
 
 `sudo rsync -avz -e "ssh" group-d@20.40.64.18:/home/group-d/mgmt/etc/puppetlabs/code/modules /etc/puppetlabs/code/`
 
+### 4️⃣ Restore MariaDB Database from Dump File
+
+Step A: Pull the dump file to the DB server
+
+`scp group-d@20.40.64.18:/home/group-d/db/db-backup.sql ~/`
+
+ Step B: Restore the database
+
+`mysql -u root -p < ~/db-backup.sql`
+
+You’ll be prompted for the MariaDB root password.
+
+### 5️⃣ Post-Restore: Verify and Adjust Permissions
+
+```
+sudo chown -R root:root /etc/puppetlabs/code/modules
+sudo chmod -R 644 /etc/puppetlabs/code/modules
+```
+
+
+
 
 
