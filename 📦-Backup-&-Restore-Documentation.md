@@ -57,16 +57,16 @@ This section outlines how to restore files or data from the offsite backup serve
 
 Start by connecting to the server:
 
-```bash
-
-ssh group-d@20.40.64.18
+`ssh group-d@20.40.64.18`
 
 ### 2️⃣ Navigate to the Appropriate Backup Directory
 
+```
 cd ~/mgmt     # Management server files
 cd ~/apps     # ownCloud files
 cd ~/db       # MariaDB SQL dumps
 cd ~/backup   # Monitoring (Prometheus, Grafana)
+```
 
 Use `ls -lh` to browse contents
 
