@@ -291,10 +291,35 @@ class backup {
 ```
 ![image](https://github.com/user-attachments/assets/6583376d-3201-4293-a4a2-b9e1a913eeaa)
 
+Create backup script for db server
+
+```
+#!/bin/bash
+
+KEY="/etc/backup/.ssh/id_rsa"
+DEST="group-d@20.40.64.18:/home/group-d/db/"
+DUMP_FILE="/tmp/db-backup.sql"
+
+# Dump all databases
+mysqldump --all-databases --add-drop-table > "$DUMP_FILE"
+
+# Transfer to offsite server
+rsync -avz -e "ssh -i $KEY" "$DUMP_FILE" "$DEST"
+
+# Clean up
+rm -f "$DUMP_FILE"
+
+# Log the result
+echo "[$(date)] DB server MariaDB backup completed." >> /var/log/backup-db.log
+```
+
+Ensure that the db server backup script is added to the files folder of the backup puppet module. It also needs to be added in the hostname in the init.pp for backup and add the include the backup module for the db server in the site.pp file like the previous servers
+
 Updated `site.pp` to include the `backup` module for:
     - `mgmt-d`
     - `apps-d`
     - `backup-d`
+    - `db-d`
 
 Applied Puppet on all source servers using:
 
