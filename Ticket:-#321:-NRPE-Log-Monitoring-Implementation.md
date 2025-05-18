@@ -51,9 +51,9 @@
 
 ![image](https://github.com/user-attachments/assets/20d19b04-3dec-4767-bd60-0650a04436a0)
 
-**Step 5: Open the NRPE config file:**
+**Step 5: Open the NRPE config file (on mgmt server):**
 
-- Command: `sudo nano /etc/nagios/nrpe.cfg`
+- Command: `sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/files/nrpe.cfg`
 
 Add this line at the bottom of the file:
 `command[check_syslog_alerts]=/usr/lib/nagios/plugins/check_syslog_alerts.sh`
@@ -77,8 +77,6 @@ Add this line at the bottom of the file:
 Then you should be able to see this:
 
 ![image](https://github.com/user-attachments/assets/3d49c959-5494-46ae-8ef4-8c00bcb45a19)
-
-
 
 
 
