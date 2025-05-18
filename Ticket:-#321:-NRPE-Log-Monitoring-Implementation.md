@@ -43,6 +43,42 @@
 
 - Command: `sudo /usr/lib/nagios/plugins/check_syslog_alerts.sh`
 
+![image](https://github.com/user-attachments/assets/d1bfef7b-55eb-47da-a660-f9e2197f9c77)
+
+**Step 4: Simulate a log entry**
+
+- This command writes a new log entry to /var/log/syslog that contains the keyword ERROR, which matches your script’s pattern (ERROR|CRITICAL|WARNING).
+
+![image](https://github.com/user-attachments/assets/20d19b04-3dec-4767-bd60-0650a04436a0)
+
+**Step 5: Open the NRPE config file:**
+
+- Command: `sudo nano /etc/nagios/nrpe.cfg`
+
+Add this line at the bottom of the file:
+`command[check_syslog_alerts]=/usr/lib/nagios/plugins/check_syslog_alerts.sh`
+
+![image](https://github.com/user-attachments/assets/2d349198-966c-40cc-bcdd-27f7413c4fc0)
+
+**Step 6: Remote NRPE Test (on mgmt server)**
+
+- Command: `/usr/lib/nagios/plugins/check_nrpe -H db-d -c check_syslog_alerts`
+
+![image](https://github.com/user-attachments/assets/dcc15f1b-4d06-4982-9baa-228de8c8cc52)
+
+**Step 7: Add New NRPE Check to Nagios Config (on mgmt server)**
+
+- Command: `sudo nano /etc/puppetlabs/code/modules/nagios/manifests/config.pp`
+
+![image](https://github.com/user-attachments/assets/09fa9543-2be9-464c-93c3-7eee66958406)
+
+**Step 8: Restart Nagios (on mgmt server)**
+
+Then you should be able to see this:
+
+![image](https://github.com/user-attachments/assets/3d49c959-5494-46ae-8ef4-8c00bcb45a19)
+
+
 
 
 
