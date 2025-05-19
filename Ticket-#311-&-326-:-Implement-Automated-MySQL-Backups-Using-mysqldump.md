@@ -39,6 +39,34 @@ and integrated with our existing rsync backup infrastructure.
 
 ### Steps Taken
 
+Create the MariaDB Backup User
+
+`sudo mysql`
+
+```
+CREATE USER 'backup'@'localhost' IDENTIFIED BY 'changeme';
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON *.* TO 'backup'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+![image](https://github.com/user-attachments/assets/1a8255bc-6bee-429c-b144-9022dca28d9d)
+
+Exit the MariaDB shell and run
+
+`sudo nano /root/.my.cnf`
+
+Then paste the following code into the file
+
+```
+[client]
+user=backup
+password=changeme
+```
+
+![image](https://github.com/user-attachments/assets/eaf8d69b-4345-45c4-904e-fc72677077df)
+
+
+
 ***
 
 ### Challenges
