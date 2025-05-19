@@ -65,6 +65,11 @@ password=changeme
 
 ![image](https://github.com/user-attachments/assets/eaf8d69b-4345-45c4-904e-fc72677077df)
 
+Ensure that proper permissions are set. This is to ensure that only root can read the file which is important for security
+
+`sudo chmod 600 /root/.my.cnf`
+
+![image](https://github.com/user-attachments/assets/15562fc9-778e-4d20-8fee-5aff797711e0)
 
 
 ***
