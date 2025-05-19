@@ -175,6 +175,28 @@ sudo systemctl restart nagios4
 ![image](https://github.com/user-attachments/assets/3d49c959-5494-46ae-8ef4-8c00bcb45a19)
 
 
+**🚀 Validation Results**
+✅ Nagios Service View:
+- Status: OK
+- Last Check: Shows successful script execution
+- State Info: OK - X matching log entries found
+
+**💬 Slack Alert Transitions:**
+
+```bash
+10:01 AM - UNKNOWN: NRPE: Command not defined
+10:06 AM - OK: Syslog Log Alerts is OK
+10:33 AM - UNKNOWN: Command not defined (before fix)
+11:03 AM - UNKNOWN: Command not defined (before fix)
+```
+
+**✉️ Final Slack Message:**
+
+```bash
+db-d/Syslog Log Alerts is OK
+```
+
+![image](https://github.com/user-attachments/assets/f9a01a18-cded-4f27-99a8-cd018514cc41)
 
 
 ***
