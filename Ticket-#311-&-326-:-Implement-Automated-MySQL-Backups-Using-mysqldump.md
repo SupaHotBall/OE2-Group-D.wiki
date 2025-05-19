@@ -71,6 +71,52 @@ Ensure that proper permissions are set. This is to ensure that only root can rea
 
 ![image](https://github.com/user-attachments/assets/15562fc9-778e-4d20-8fee-5aff797711e0)
 
+Update the backup script
+
+```
+#!/bin/bash
+
+# Encrypted MariaDB Backup Script with rsync integration
+
+BACKUP_DIR="/var/backups/mysql"
+DATE=$(date +"%Y-%m-%d_%H-%M")
+HOSTNAME=$(hostname -s)
+RECIPIENT="backup@group-d"
+KEY="/etc/backup/.ssh/id_rsa"
+DEST="group-d@20.40.64.18:/home/group-d/db/"
+
+mkdir -p "$BACKUP_DIR/daily" "$BACKUP_DIR/weekly"
+
+# Determine backup type based on the day (Sunday = weekly)
+if [ "$(date +%u)" -eq 7 ]; then
+  TYPE="weekly"
+  RETENTION=3
+else
+  TYPE="daily"
+  RETENTION=7
+fi
+
+DUMP_FILE="$BACKUP_DIR/$TYPE/${HOSTNAME}_mysqldump_${DATE}.sql"
+ENCRYPTED_FILE="$DUMP_FILE.gpg"
+
+# Step 1: Dump the MariaDB database
+mysqldump --defaults-file=/root/.my.cnf --all-databases --single-transaction --add-drop-table > "$DUMP_FILE"
+
+# Step 2: Encrypt the SQL dump with GPG
+gpg --yes --batch --output "$ENCRYPTED_FILE" --encrypt --recipient "$RECIPIENT" "$DUMP_FILE"
+
+# Step 3: Delete unencrypted file for security
+rm -f "$DUMP_FILE"
+
+# Step 4: Retention cleanup
+find "$BACKUP_DIR/$TYPE" -name "*.sql.gpg" -type f -mtime +$RETENTION -delete
+
+# Step 5: Sync encrypted backup to offsite server
+rsync -avz -e "ssh -i $KEY" "$ENCRYPTED_FILE" "$DEST"
+
+# Step 6: Logging
+echo "[$(date)] Encrypted MariaDB $TYPE backup completed and transferred." >> /var/log/backup-db.log
+```
 Generate a GPG key
 
 `gpg --full-generate-key`
