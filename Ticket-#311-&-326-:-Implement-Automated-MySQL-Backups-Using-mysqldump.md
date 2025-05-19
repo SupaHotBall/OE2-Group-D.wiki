@@ -115,7 +115,7 @@ Because `.sql.gpg` was never created, `rsync` had no file to transfer — result
 
 ## ✅ Solution
 
-### 1. Export the GPG public key (as `group-d` user) and import the key into root's GPG keyring:
+ 1. Export the GPG public key (as `group-d` user) and import the key into root's GPG keyring:
 
 ```bash
 gpg --export --armor backup@group-d > backup_pubkey.asc
@@ -123,8 +123,23 @@ sudo su -
 gpg --import /home/group-d/backup_pubkey.asc
 exit
 ```
+![image](https://github.com/user-attachments/assets/9301a8ce-6d40-4269-9e2d-22336aca7970)
 
+2. Set key trust to ultimate as root
 
+```
+sudo su -
+gpg --edit-key backup@group-d
+```
+3. Inside the gpg prompt type `trust` and then select 5
+
+![image](https://github.com/user-attachments/assets/e4aeca08-4dd3-48c7-ad0f-d6fd6f43d16b)
+
+4. Quit and re-run the script
+
+![image](https://github.com/user-attachments/assets/062a0eb0-8441-44ef-8815-6e5ab870e978)
+
+The encrypted .sql.gpg backup was successfully created and transferred to the offsite server via rsync.
 
 ***
 
