@@ -99,9 +99,38 @@ Check that the gpg key shows up on the list
 
 ### Challenges
 
+GPG Encryption + Rsync Integration Issue (MariaDB Backup)
+
+❗Problem Summary
+
+During testing of the new MariaDB backup script using GPG and rsync, the following error occurred:
+
+![image](https://github.com/user-attachments/assets/3a361ee7-f5b9-4b4e-bddd-7e87d47896a7)
+
+The GPG key for `backup@group-d` was created under the `group-d` user account, but the script was run via `sudo`, meaning it executed under the `root` user.
+
+The root GPG keyring did not have access to the `backup@group-d` public key, so encryption failed.
+
+Because `.sql.gpg` was never created, `rsync` had no file to transfer — resulting in code 23.
+
+## ✅ Solution
+
+### 1. Export the GPG public key (as `group-d` user) and import the key into root's GPG keyring:
+
+```bash
+gpg --export --armor backup@group-d > backup_pubkey.asc
+sudo su -
+gpg --import /home/group-d/backup_pubkey.asc
+exit
+```
+
+
+
 ***
 
 ### External Resources
+
+N/A
 
 ***
 
