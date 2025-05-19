@@ -71,6 +71,29 @@ Ensure that proper permissions are set. This is to ensure that only root can rea
 
 ![image](https://github.com/user-attachments/assets/15562fc9-778e-4d20-8fee-5aff797711e0)
 
+Generate a GPG key
+
+`gpg --full-generate-key`
+
+Follow the steps below for the prompt
+
+| **Prompt**                         | **What to Choose**                |
+|-----------------------------------|-----------------------------------|
+| Please select kind of key         | 1 → RSA and RSA (default)         |
+| RSA keysize                       | 4096                              |
+| Expiration                        | 0 (key does not expire)           |
+| Real name                         | Backup User                       |
+| Email address                     | backup@group-d                    |
+| Passphrase                        | Leave blank (for automated use)   |
+| Proceed confirmation              | Press `O` to confirm              |
+
+![image](https://github.com/user-attachments/assets/a7f39ac8-bef1-407a-8917-8ed8863d8ed6)
+
+Check that the gpg key shows up on the list
+
+`gpg --list-keys`
+
+![image](https://github.com/user-attachments/assets/93fa767c-7fc7-4db2-aa1e-be9c06d94c43)
 
 ***
 
