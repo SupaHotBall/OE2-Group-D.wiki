@@ -95,9 +95,45 @@ Check that the gpg key shows up on the list
 
 ![image](https://github.com/user-attachments/assets/93fa767c-7fc7-4db2-aa1e-be9c06d94c43)
 
-Run the backup script
+Run the backup script once finished to test that it works
 
-` sudo 
+After verifying that it works, integrate the new script with the cron job in the backup module so that it runs daily at 0200. Edit the init.pp file in the manifests directory of the backup module
+
+```
+# === Database Server (db-d) ===
+if $facts['networking']['hostname'] == 'db-d' {
+
+  file { '/usr/local/bin/backup-db.sh':
+    source => 'puppet:///modules/backup/backup-db.sh',
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0755',
+  }
+
+  file { '/var/log/backup-db.log':
+    ensure => present,
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0644',
+  }
+
+  cron { 'db-backup':
+    ensure  => present,
+    command => '/usr/local/bin/backup-db.sh',
+    user    => 'root',
+    minute  => 10,
+    hour    => 2,
+  }
+
+  ['db-2am', 'db-8am', 'db-2pm', 'db-8pm'].each |$name| {
+    cron { $name:
+      ensure => absent,
+    }
+  }
+
+}
+```
+
 
 
 ***
