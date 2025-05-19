@@ -113,7 +113,7 @@ The root GPG keyring did not have access to the `backup@group-d` public key, so 
 
 Because `.sql.gpg` was never created, `rsync` had no file to transfer — resulting in code 23.
 
-## ✅ Solution
+✅ Solution
 
  1. Export the GPG public key (as `group-d` user) and import the key into root's GPG keyring:
 
