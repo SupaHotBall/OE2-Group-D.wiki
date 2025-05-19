@@ -95,6 +95,11 @@ Check that the gpg key shows up on the list
 
 ![image](https://github.com/user-attachments/assets/93fa767c-7fc7-4db2-aa1e-be9c06d94c43)
 
+Run the backup script
+
+` sudo 
+
+
 ***
 
 ### Challenges
