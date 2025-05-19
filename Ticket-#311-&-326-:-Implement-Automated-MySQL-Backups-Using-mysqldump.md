@@ -180,7 +180,9 @@ if $facts['networking']['hostname'] == 'db-d' {
 }
 ```
 
+Ensure that the backup-db.sh script is either copied into the files directory of the backup module or created in there. Once the init.pp file has been edited, go back to the db server and apply the changes with `sudo puppet agent --test`
 
+![image](https://github.com/user-attachments/assets/679b805a-5d78-4fe8-99d5-ba4f4f620d21)
 
 ***
 
