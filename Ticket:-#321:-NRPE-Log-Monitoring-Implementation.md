@@ -29,52 +29,148 @@
 
 ### Steps Taken
 
+**Normal vs Abnormal Log Volumes**
+- Normal Log Volume: < 3 matching entries (No issue, everything normal)
+- Abnormal Volume (Warning): 3 to 9 entries matching ERROR/CRITICAL/WARNING
+- Abnormal Volume (Critical): 10 or more entries matching
+
+![image](https://github.com/user-attachments/assets/781274e6-3bcc-448c-b76d-52efd39e6887)
+
 **Step 1: Create the custom log check script**
 
-- Command: `sudo nano /usr/lib/nagios/plugins/check_syslog_alerts.sh`
+```bash
+sudo nano /usr/lib/nagios/plugins/check_syslog_alerts.sh
+```
+
+```bash
+#!/bin/bash
+LOG_FILE="/var/log/syslog"
+PATTERNS="ERROR|CRITICAL|WARNING"
+
+COUNT=$(grep -E "$PATTERNS" "$LOG_FILE" | wc -l)
+
+if [ "$COUNT" -ge 10 ]; then
+  echo "CRITICAL - $COUNT matching log entries found"
+  exit 2
+elif [ "$COUNT" -ge 3 ]; then
+  echo "WARNING - $COUNT matching log entries found"
+  exit 1
+else
+  echo "OK - $COUNT matching log entries found"
+  exit 0
+fi
+```
+
+**Parameter Explanation:**
+
+- LOG_FILE: Target log file to scan
+
+- PATTERNS: Regex match for ERROR|CRITICAL|WARNING
+
+- COUNT: Number of matching lines
+
+- Exit codes: 0 = OK, 1 = WARNING, 2 = CRITICAL
 
 ![image](https://github.com/user-attachments/assets/8e2a3eae-8bd1-49c1-8617-868c951a5210)
 
 **Step 2: Make the script executable**
 
-- Command: `sudo chmod +x /usr/lib/nagios/plugins/check_syslog_alerts.sh`
+```bash
+sudo chmod +x /usr/lib/nagios/plugins/check_syslog_alerts.sh
+```
 
 **Step 3: Test script manually**
 
-- Command: `sudo /usr/lib/nagios/plugins/check_syslog_alerts.sh`
+```bash
+sudo /usr/lib/nagios/plugins/check_syslog_alerts.sh
+```
 
 ![image](https://github.com/user-attachments/assets/d1bfef7b-55eb-47da-a660-f9e2197f9c77)
 
 **Step 4: Simulate a log entry**
 
-- This command writes a new log entry to /var/log/syslog that contains the keyword ERROR, which matches your script’s pattern (ERROR|CRITICAL|WARNING).
+```bash
+logger "ERROR: TEST ERROR MESSAGE"
+sudo /usr/lib/nagios/plugins/check_syslog_alerts.sh
+```
 
 ![image](https://github.com/user-attachments/assets/20d19b04-3dec-4767-bd60-0650a04436a0)
 
+**Expected output:**
+
+```bash
+WARNING - 1 matching log entries found
+```
+
 **Step 5: Open the NRPE config file (on mgmt server):**
 
-- Command: `sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/files/nrpe.cfg`
+```bash
+sudo nano /etc/puppetlabs/code/modules/nagios_nrpe/files/nrpe.cfg
+```
 
-Add this line at the bottom of the file:
-`command[check_syslog_alerts]=/usr/lib/nagios/plugins/check_syslog_alerts.sh`
+**Add this line at the bottom of the file:**
+
+```bash
+command[check_syslog_alerts]=/usr/lib/nagios/plugins/check_syslog_alerts.sh
+```
 
 ![image](https://github.com/user-attachments/assets/2d349198-966c-40cc-bcdd-27f7413c4fc0)
 
+**Then apply:**
+
+```bash
+sudo puppet agent --test
+```
+
 **Step 6: Remote NRPE Test (on mgmt server)**
 
-- Command: `/usr/lib/nagios/plugins/check_nrpe -H db-d -c check_syslog_alerts`
+```bash
+/usr/lib/nagios/plugins/check_nrpe -H db-d -c check_syslog_alerts
+```
 
 ![image](https://github.com/user-attachments/assets/dcc15f1b-4d06-4982-9baa-228de8c8cc52)
 
-**Step 7: Add New NRPE Check to Nagios Config (on mgmt server)**
+**Step 7: Define service in Nagios config (on mgmt)**
 
-- Command: `sudo nano /etc/puppetlabs/code/modules/nagios/manifests/config.pp`
+```bash
+sudo nano /etc/puppetlabs/code/modules/nagios/manifests/config.pp
+```
+
+**Add:**
+
+```bash
+nagios_service { "syslog-alerts":
+  service_description => "Syslog Log Alerts",
+  host_name           => "db-d",
+  check_command       => "check_nrpe!check_syslog_alerts",
+  max_check_attempts  => 3,
+  retry_interval      => 1,
+  check_interval      => 5,
+  check_period        => "24x7",
+  notification_interval => 30,
+  notification_period => "24x7",
+  notification_options => "w,u,c,r",
+  contact_groups      => "slackgroup",
+  target              => "/etc/nagios4/conf.d/ppt_services.cfg",
+  mode                => "0644",
+}
+```
 
 ![image](https://github.com/user-attachments/assets/09fa9543-2be9-464c-93c3-7eee66958406)
 
+**Apply config:**
+
+```bash
+sudo puppet agent --test
+```
+
 **Step 8: Restart Nagios (on mgmt server)**
 
-Then you should be able to see this:
+```bash
+sudo systemctl restart nagios4
+```
+
+**Then you should be able to see this:**
 
 ![image](https://github.com/user-attachments/assets/3d49c959-5494-46ae-8ef4-8c00bcb45a19)
 
