@@ -43,9 +43,10 @@ Backups are triggered by cron jobs and executed via Puppet.
 - `/etc/netplan`
 
 ### 🛢️ Database Server (`db-d`)
-- MariaDB backup file:
-  ```bash
-  mysqldump --all-databases --add-drop-table > /tmp/db-backup.sql
+
+Refer to the restoration notebook for restoring procedures for the db server
+
+
 
 ## 🔁 Restore Procedures
 
