@@ -184,6 +184,22 @@ Ensure that the backup-db.sh script is either copied into the files directory of
 
 ![image](https://github.com/user-attachments/assets/679b805a-5d78-4fe8-99d5-ba4f4f620d21)
 
+**Testing Restoration Procedures**
+
+Copy the gpg file over from the offsite backup server to the db server. Ensure that you are in the db server while entering the following commands
+
+`scp group-d@20.40.64.18:/home/group-d/db/db-d_mysqldump_2025-05-19_08-25.sql.gpg ~/`
+
+![image](https://github.com/user-attachments/assets/67591841-3b12-433f-b7a9-b3e61ab1f281)
+
+Decrypt the gpg file
+
+`gpg --output db-restore.sql --decrypt ~/db-d_mysqldump_2025-05-19_08-25.sql.gpg`
+
+![image](https://github.com/user-attachments/assets/63c7ac06-fd3a-4055-82ef-1a423ec04346)
+
+
+
 ***
 
 ### Challenges
