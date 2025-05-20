@@ -238,6 +238,24 @@ Verify Owncloud integrity
 * Log in with Admin account.
 * Verify files are visible and accessible.
 
+### 🔄 Scheduled Restore Drills
+
+| 📅 Date       | 🛠️ Type        | 📝 Description                                  | ✅ Status     |
+|--------------|----------------|--------------------------------------------------|--------------|
+| 2025-05-20   | Manual Restore | Decrypt and restore `.sql.gpg` to MariaDB       | ✅ Completed  |
+| 2025-05-27   | Manual Restore | Repeat full restore from most recent backup     | ⏳ Planned    |
+
+### 🔗 Integration Notes with Existing Backup System
+
+| 🧩 Component       | 🔍 Integration Description                                                                 |
+|--------------------|---------------------------------------------------------------------------------------------|
+| 🗄️ rsync           | Used to transfer encrypted `.sql.gpg` dumps from DB server to the offsite backup server     |
+| 🔐 GPG             | Encrypts backup dumps to prevent unauthorized access                                        |
+| 🐘 mysqldump       | Logical database export tool used with transactional flags (`--single-transaction`)         |
+| ⏱️ cron (Puppet)   | Puppet module ensures daily (02:10) scheduled backups via cron                              |
+| 📁 Folder Structure| `/var/backups/mysql/daily` and `/var/backups/mysql/weekly` maintained with retention policies |
+| 🛠 Puppet Managed   | All configurations and scripts (backup, cron, logrotate) are managed using Puppet           |
+
 ***
 
 ### Challenges
