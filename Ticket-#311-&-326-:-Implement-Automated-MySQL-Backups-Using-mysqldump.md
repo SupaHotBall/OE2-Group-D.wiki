@@ -210,6 +210,34 @@ Verify Owncloud integrity
 
 ![image](https://github.com/user-attachments/assets/b7c2b339-7baa-4fd5-9ee3-34c2393a0aef)
 
+### Restoration Runbook
+
+1. Log in to the DB server
+
+`ssh group-d@ipaddress`
+
+2. Copy the encrypted backup from the offsite server
+
+`scp group-d@20.40.64.18:/home/group-d/db/db-d_mysqldump_YYYY-MM-DD_HH-MM.sql.gpg ~/`
+
+3. Decrypt the file with GPG
+
+`gpg --output db-restore.sql --decrypt ~/db-d_mysqldump_YYYY-MM-DD_HH-MM.sql.gpg`
+
+4. Restore the database
+
+`sudo mysql -u root < db-restore.sql`
+
+5. Verify restoration
+
+`sudo mysql -e "SHOW DATABASES;"`
+
+6. Check ownCloud UI
+
+* Visit: https://group-d.op-bit.nz
+* Log in with Admin account.
+* Verify files are visible and accessible.
+
 ***
 
 ### Challenges
