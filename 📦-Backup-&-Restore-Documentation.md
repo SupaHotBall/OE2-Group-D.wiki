@@ -46,7 +46,7 @@ Backups are triggered by cron jobs and executed via Puppet.
 
 Refer to the restoration notebook for restoring procedures for the db server
 
-
+https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23311-&-326-:-Implement-Automated-MySQL-Backups-Using-mysqldump
 
 ## 🔁 Restore Procedures
 
