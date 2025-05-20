@@ -206,6 +206,9 @@ Check that the database has been restored
 
 ![image](https://github.com/user-attachments/assets/f34d26e7-c1ab-4efd-a299-7497bb26721e)
 
+Verify Owncloud integrity
+
+![image](https://github.com/user-attachments/assets/b7c2b339-7baa-4fd5-9ee3-34c2393a0aef)
 
 ***
 
