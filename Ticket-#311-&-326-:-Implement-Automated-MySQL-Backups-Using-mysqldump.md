@@ -198,6 +198,13 @@ Decrypt the gpg file
 
 ![image](https://github.com/user-attachments/assets/63c7ac06-fd3a-4055-82ef-1a423ec04346)
 
+Run `sudo mysql -u root < db-restore.sql` to restore the database
+
+Check that the database has been restored
+
+`sudo mysql -e "SHOW DATABASES;"`
+
+![image](https://github.com/user-attachments/assets/f34d26e7-c1ab-4efd-a299-7497bb26721e)
 
 
 ***
