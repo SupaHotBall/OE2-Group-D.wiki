@@ -230,6 +230,51 @@ sudo systemctl restart nagios-nrpe-server.service
 /usr/lib/nagios/plugins/check_nrpe -H 10.2.0.5 -c check_create_owncloud_users
 ```
 
+**Expected output:**
+
+```bash
+OK - Created 20 OwnCloud users and exported to /tmp/user_list.csv
+```
+
+![image](https://github.com/user-attachments/assets/9f6fd53f-09ec-47a4-a7b7-c960d3a55af4)
+
+**Step 10: Confirm the Script Worked**
+
+**Check the CSV:**
+
+```bash
+sudo cat /tmp/user_list.csv
+```
+
+**You should see all 20 user credentials.**
+**Check OwnCloud UI:**
+- Login as Admin
+- Navigate to Users
+- Verify all `ocuser01` to `ocuser20` exist
+
+![image](https://github.com/user-attachments/assets/70fe38f3-9d40-4d83-93d4-94b407755336)
+
+**Step 11: Test ocuser20 Login**
+
+**Find credentials:**
+
+```bash
+sudo grep ocuser20 /tmp/user_list.csv
+```
+
+![image](https://github.com/user-attachments/assets/39bbbcbf-5f28-4e6f-b687-3132647cdff5)
+
+**Login at http://<your-owncloud-ip> with:**
+- Username: ocuser20
+- Password: sVcNsLTApwoB
+- You should be forced to change the password and then see their dashboard.
+
+![image](https://github.com/user-attachments/assets/b1769bcc-915f-4960-a0ca-6207164df03d)
+
+![image](https://github.com/user-attachments/assets/6fa48a65-8d2a-43ef-b929-0f26321499fa)
+
+![image](https://github.com/user-attachments/assets/46faf9a0-a263-4d2f-8be8-2de08ed8791e)
+
 
 ***
 
@@ -242,5 +287,5 @@ sudo systemctl restart nagios-nrpe-server.service
 ***
 
 ### Ticket Reference 
-
+https://rt.dataraster.com/Ticket/Display.html?id=332&results=15ecab9acded71b8d333e339efcd207e
 ***
