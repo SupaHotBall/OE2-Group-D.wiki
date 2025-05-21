@@ -71,25 +71,32 @@
 
 ### Steps Taken
 
-**Step 1.1: Create the missing folders**
+**Step 1: Create the Puppet Module Structure**
+
+- Name: owncloud_users
 
 ```bash
-sudo mkdir -p /etc/puppetlabs/code/modules/owncloud_users/files
+sudo mkdir -p /etc/puppetlabs/code/modules/owncloud_users/{files,manifests,templates}
 ```
 
-![image](https://github.com/user-attachments/assets/83ed32eb-5a73-42d5-b2ce-be030ebd9084)
+**This creates:**
+- files/ to store static files like the shell script
+- manifests/ to store your .pp manifest files
+- templates/ if you want to generate files like CSV with .erb
 
-**Step 1.2: Open the file for editing**
+**Step 2: Create the Script That Adds OwnCloud Users**
 
-```bash
-sudo nano /etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh
-```
+**Name: create_oc_users.sh**
+- Generate 20 usernames (ocuser01 to ocuser20)
+- Create a random password for each
+- Add each user to OwnCloud using occ
+- Force password reset for each user
+- Save all credentials in a CSV file
 
-**Paste this inside the `create_oc_users.sh`**
+**Location: `/etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh`**
 
 ```bash
 #!/bin/bash
-
 CSV_FILE="/tmp/user_list.csv"
 echo "username,password" > "$CSV_FILE"
 
@@ -97,46 +104,56 @@ for i in $(seq -w 1 20); do
   USERNAME="ocuser$i"
   PASSWORD=$(</dev/urandom tr -dc 'A-Za-z0-9' | head -c12)
 
-  # Create OwnCloud user (simulate with occ)
+  # Create OwnCloud user
   sudo -u www-data php /var/www/owncloud/occ user:add --password-from-env "$USERNAME" <<< "$PASSWORD"
 
   # Force password reset on first login
-  sudo -u www-data php /var/www/owncloud/occ user:setting "$USERNAME" login login.resetPassword true
+  sudo -u www-data php /var/www/owncloud/occ user:setting "$USERNAME" login login.resetPassword --value true
 
   echo "$USERNAME,$PASSWORD" >> "$CSV_FILE"
 done
 
 chmod 600 "$CSV_FILE"
+echo "OK - Created 20 OwnCloud users and exported to $CSV_FILE"
+exit 0
 ```
-**Step 2: Create the ERB Template for CSV Output**
 
-**Command to Create the File:**
+**Make sure the script is executable:**
 
 ```bash
-sudo nano /etc/puppetlabs/code/modules/owncloud_users/templates/user_list.csv.erb
+chmod +x /etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh
 ```
 
-**Content to Paste:**
+**Step 3: Write Puppet config.pp to Deploy the Script**
+
+**Location: `/etc/puppetlabs/code/modules/owncloud_users/manifests/config.pp`**
+
+- This makes sure Puppet copies the script to the App server correctly:
 
 ```bash
-<% @users.each do |user| -%>
-<%= user['username'] %>,<%= user['password'] %>
-<% end -%>
+class owncloud_users::config {
+  file { '/usr/lib/nagios/plugins/create_oc_users.sh':
+    ensure  => 'file',
+    source  => 'puppet:///modules/owncloud_users/create_oc_users.sh',
+    mode    => '0755',
+    owner   => 'nagios',
+    group   => 'nagios',
+  }
+
+  exec { 'run_user_creation_script':
+    command     => '/usr/lib/nagios/plugins/create_oc_users.sh',
+    path        => ['/bin', '/usr/bin'],
+    refreshonly => true,
+    require     => File['/usr/lib/nagios/plugins/create_oc_users.sh'],
+  }
+}
 ```
 
-**Step 3.1: Create init.pp Manifest**
+**Step 4: Create the Puppet Manifest File - init.pp**
 
-```bash
-sudo mkdir -p /etc/puppetlabs/code/modules/owncloud_users/manifests
-```
+**Location: `/etc/puppetlabs/code/modules/owncloud_users/manifests/init.pp`**
 
-**Then**
-
-```bash
-sudo nano /etc/puppetlabs/code/modules/owncloud_users/manifests/init.pp
-```
-
-**Content to Paste:**
+- This init.pp file ensures that when you include the class owncloud_users in your Puppet site manifest (e.g., site.pp), it will automatically apply the configuration defined in config.pp.
 
 ```bash
 class owncloud_users {
@@ -144,47 +161,74 @@ class owncloud_users {
 }
 ```
 
-- This is the entry point of the Puppet module. It simply includes the config class, which contains the actual logic for file creation and execution.
+**Step 5: Create a Template for CSV Output**
 
-**Step 3.2: Create config.pp Manifest**
+**Location: `/etc/puppetlabs/code/modules/owncloud_users/templates/user_list.csv.erb`**
+
+- This template can be used later in a file resource if you're managing CSV from Puppet.
 
 ```bash
-sudo nano /etc/puppetlabs/code/modules/owncloud_users/manifests/config.pp
+username,password
+<% @users.each do |user| -%>
+<%= user[:username] %>,<%= user[:password] %>
+<% end -%>
 ```
 
-**Content to Paste:**
+**Step 6: Add the NRPE Command**
+
+**Location: `/etc/puppetlabs/code/modules/nagios_nrpe/files/nrpe.cfg`**
 
 ```bash
-class owncloud_users::config {
+command[check_create_owncloud_users]=/usr/lib/nagios/plugins/create_oc_users.sh
+```
 
-  file { '/etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh':
-    ensure  => 'file',
-    mode    => '0755',
-    owner   => 'root',
-    group   => 'root',
-  }
+**Step 7: Define the NRPE Check in Nagios Config**
 
-  exec { 'run_user_creation_script':
-    command     => '/etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh',
-    path        => ['/bin', '/usr/bin'],
-    refreshonly => true,
-    subscribe   => File['/etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh'],
-  }
+**Location: `/etc/puppetlabs/code/modules/nagios/manifests/config.pp`**
 
-  file { '/tmp/user_list.csv':
-    ensure  => file,
-    content => template('owncloud_users/user_list.csv.erb'),
-    mode    => '0600',
-    owner   => 'root',
-    group   => 'root',
-  }
+```bash
+nagios_service { "create-owncloud-users":
+  service_description => "Create OwnCloud Users",
+  host_name           => "apps-d",
+  check_command       => "check_nrpe!check_create_owncloud_users",
+  max_check_attempts  => 3,
+  retry_interval      => 1,
+  check_interval      => 5,
+  check_period        => "24x7",
+  notification_interval => 30,
+  notification_period   => "24x7",
+  notification_options  => "w,u,c,r",
+  contact_groups        => "slackgroup",
+  target                => "/etc/nagios4/conf.d/ppt_services.cfg",
+  mode                  => "0644",
 }
 ```
 
-- File: Ensures the shell script is present and executable.
-- Exec: Runs the script only when it changes.
-- Template: Renders the CSV from the ERB template for manager delivery.
+**Step 8: Apply Puppet on the Mgmt and App Servers**
 
+**On App Server:**
+
+```bash
+sudo puppet agent --test
+```
+
+**On Mgmt Server:**
+
+```bash
+sudo puppet agent --test
+```
+
+**Restart NRPE:**
+
+```bash
+sudo systemctl restart nagios-nrpe-server.service
+```
+
+**Step 9: Run the Check from Mgmt Server**
+
+```bash
+/usr/lib/nagios/plugins/check_nrpe -H 10.2.0.5 -c check_create_owncloud_users
+```
 
 
 ***
