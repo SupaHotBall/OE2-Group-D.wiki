@@ -14,6 +14,6 @@ https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23311-&-326-:-Implement-
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket:-%23332:-Puppet%E2%80%90Managed-OwnCloud-User-Creation-for-Client-Onboarding
 
-## Ticket #337: Self‐Healing NRPE Service Implementation
+## Ticket #337: Self‐Healing NRPE Service Implementation - Navheen
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23337:-Self%E2%80%90Healing-NRPE-Service-Implementation
