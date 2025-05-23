@@ -34,6 +34,93 @@ reducing manual intervention for critical monitoring failures.
 
 ### Steps Taken
 
+Create the event handler script
+
+```
+#!/bin/bash
+HOST="$1"
+LOGFILE="/var/log/nagios/nrpe_recovery.log"
+
+sudo -u group-d ssh -o StrictHostKeyChecking=no "$HOST" "sudo /usr/bin/systemctl restart nagios-nrpe-server"
+
+if [ $? -eq 0 ]; then
+    echo "$(date): Successfully restarted NRPE on $HOST" >> "$LOGFILE"
+else
+    echo "$(date): FAILED to restart NRPE on $HOST" >> "$LOGFILE"
+    exit 2
+fi
+```
+
+Run `sudo chmod +x /usr/local/bin/restart_nrpe.sh` to set the correct permissions 
+
+Define the nagios command by first creating a cfg file which contains it
+
+`sudo nano /etc/nagios4/conf.d/restart_handlers.cfg`
+
+Then define the command in this file. 
+
+```
+define command {
+    command_name    restart-nrpe
+    command_line    /usr/local/bin/restart_nrpe.sh $HOSTADDRESS$
+}
+```
+
+In the nagios module, add check-nrpe-server command within the config.pp file
+
+```
+nagios_service { "check-nrpe-server":
+  use                     => "generic-service",
+  host_name               => [ "apps-d", "backup-d", "db-d" ],
+  service_description     => "NRPE Server Health",
+  check_command           => "check_nrpe!check_users",
+  max_check_attempts      => 4,
+  check_interval          => 1,
+  retry_interval          => 1,
+  check_period            => "24x7",
+  notification_interval   => 30,
+  notification_period     => "24x7",
+  notification_options    => "w,u,c,r",
+  contact_groups          => "slackgroup",
+  event_handler           => "restart-nrpe",
+  event_handler_enabled   => 1,
+  target                  => "/etc/nagios4/conf.d/ppt_services.cfg",
+  mode                    => "0644",
+}
+```
+
+The "NRPE Server Health" service check is used by the Nagios server to monitor whether the NRPEdaemon is:
+
+* Running and reachable on the remote host
+* Responding to plugin requests (like check_users, check_load, etc.)
+* Not down
+
+Enable SSH Key Access from nagios to Remote Hosts
+
+```
+sudo -u nagios ssh-keygen
+sudo -u nagios ssh-copy-id -i /home/nagios/.ssh/id_rsa group-d@<host>
+```
+
+Repeat for `backup-d`, 'apps-d', 'db-d'
+
+Allow passwordless sudo for restart command
+
+Run `sudo visudo` and add
+
+```
+Defaults:group-d !requiretty
+group-d ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nagios-nrpe-server
+```
+
+Create log file for output on the management server
+
+```
+sudo mkdir -p /var/log/nagios
+sudo touch /var/log/nagios/nrpe_recovery.log
+sudo chown nagios:nagios /var/log/nagios/nrpe_recovery.log
+```
+
 ***
 
 ### Challenges
