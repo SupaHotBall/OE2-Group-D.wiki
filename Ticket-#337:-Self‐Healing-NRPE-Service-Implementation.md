@@ -184,6 +184,83 @@ This script serves as a Nagios **event handler** to:
 
 ### Challenges
 
+**Challenges and Troubleshooting Summary**
+
+**Configuration & Pre-Flight Errors**
+
+- **Nagios failed to start due to undefined commands**
+  - `restart-nrpe` and `check_owncloud_login` were not defined
+  - Fix: Removed obsolete `check_owncloud_login` from services and defined `restart-nrpe` in `restart_handlers.cfg`
+
+- **Changes in `ppt_services.cfg` overwritten**
+  - Puppet re-applied old configs, reintroducing deleted lines
+  - Fix: Updated `nagios_service` definitions in Puppet module (`config.pp`) and ran `puppet agent --test`
+
+---
+
+**SSH & Authentication Issues**
+
+- **Event handler failed due to missing SSH access**
+  - `nagios` user didn’t have SSH key or access to remote hosts
+  - Fix:
+    - Generated key with `sudo -u nagios ssh-keygen`
+    - Used `ssh-copy-id` to push the public key to `group-d@<host>`
+    - Ensured `/home/nagios/.ssh` existed and was owned by `nagios`
+
+- **Host fingerprint prompt blocked event handler**
+  - `nagios` couldn't confirm new host keys via `ssh`
+  -  Fix: Added `-o StrictHostKeyChecking=no` to suppress the interactive prompt
+
+- **Permission denied when `nagios` tried to use `group-d`'s key**
+  - `nagios` couldn’t access `/home/group-d/.ssh/id_rsa`
+  -  Fix: Copied the SSH key to `/home/nagios/.ssh/`, adjusted ownership and permissions
+
+---
+
+**Sudo Problems on Remote Hosts**
+
+- **`sudo: a terminal is required to read the password`**
+  - When `group-d` ran `sudo systemctl restart` via SSH
+  - Fix: Updated `/etc/sudoers` on each monitored node:
+    ```text
+    Defaults:group-d !requiretty
+    group-d ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nagios-nrpe-server
+    ```
+
+- **Wrong path to `systemctl` caused restart to fail**
+  - Initially assumed `/bin/systemctl`, but `which systemctl` returned `/usr/bin/systemctl`
+  - Fix: Updated script to use full path `/usr/bin/systemctl`
+
+---
+
+**Logging Issues**
+
+- **`nrpe_recovery.log` not created automatically**
+  - Script failed silently or wrote nothing
+  - Fix: Created log file manually and ensured proper ownership:
+    ```bash
+    sudo touch /var/log/nagios/nrpe_recovery.log
+    sudo chown nagios:nagios /var/log/nagios/nrpe_recovery.log
+    ```
+
+---
+
+**Event Handler Not Triggering**
+
+- **NRPE was stopped, but nothing logged or restarted**
+  - Service hadn’t reached a `HARD` `CRITICAL` state yet
+  - Fix: Waited ~1–2 minutes (based on `check_interval` and `max_check_attempts`) for Nagios to escalate and trigger handler
+
+---
+
+**Debugging Strategy**
+
+- Regularly ran:
+  ```bash
+  sudo nagios4 -v /etc/nagios4/nagios.cfg
+
+- Checked nagios recovery log
+
 ***
 
 ### External Resources
