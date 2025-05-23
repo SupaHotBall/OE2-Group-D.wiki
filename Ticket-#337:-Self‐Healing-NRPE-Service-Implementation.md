@@ -102,7 +102,7 @@ sudo -u nagios ssh-keygen
 sudo -u nagios ssh-copy-id -i /home/nagios/.ssh/id_rsa group-d@<host>
 ```
 
-Repeat for `backup-d`, 'apps-d', 'db-d'
+Repeat for `backup-d`, `apps-d`, `db-d`
 
 Allow passwordless sudo for restart command
 
