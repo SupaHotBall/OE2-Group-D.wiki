@@ -121,6 +121,23 @@ sudo touch /var/log/nagios/nrpe_recovery.log
 sudo chown nagios:nagios /var/log/nagios/nrpe_recovery.log
 ```
 
+### Logs showing detection and self-healing
+
+![image](https://github.com/user-attachments/assets/5512b8be-57ee-4e9d-be68-2085625ab495)
+
+These logs show a successful an automatic restart of the nagios-nrpe-server when the script has detected that a check has become critical
+
+In order to validate this again, stop the nrpe service on any monitored node (in this case, we test with backup-d)
+
+![image](https://github.com/user-attachments/assets/2f774b92-76bb-460b-b417-b87b0e8ffa36)
+
+![image](https://github.com/user-attachments/assets/a5c7f31a-d238-49a9-aee6-bbfc00ab41f3)
+
+It only shows 2 critical states in total before the event handler kicks in to restart the service, so it doesn't show many critical errors in the UI before it's all green again
+
+The log can be checked 
+
+
 ***
 
 ### Challenges
