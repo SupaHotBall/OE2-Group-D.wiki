@@ -265,6 +265,9 @@ This script serves as a Nagios **event handler** to:
 
 ### External Resources
 
+https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/eventhandlers.html
+https://exchange.nagios.org/directory/Addons/Monitoring-Agents
+
 ***
 
 ### Ticket Reference 
