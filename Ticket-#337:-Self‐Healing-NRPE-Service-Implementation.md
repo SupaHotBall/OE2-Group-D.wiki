@@ -143,6 +143,43 @@ The result after shows that the states have been successfully switched from CRIT
 
 ![image](https://github.com/user-attachments/assets/357e19d4-27cc-4b9d-8f93-aec7320844c6)
 
+### Explanation of Script
+
+- `#!/bin/bash`
+- `HOST="$1"`
+  - Captures the first argument passed to the script (the target hostname)
+
+- `LOGFILE="/var/log/nagios/nrpe_recovery.log"`
+  - Defines the file where the script logs success or failure messages
+
+- `sudo -u group-d ssh -o StrictHostKeyChecking=no "$HOST" "sudo /usr/bin/systemctl restart nagios-nrpe-server"`
+  - SSHs into the specified host as user `group-d`
+  - Remotely runs `sudo systemctl restart nagios-nrpe-server` to restart the NRPE service
+  - Bypasses SSH host fingerprint prompts to avoid hanging the script
+
+- `if [ $? -eq 0 ]; then`
+  - Checks if the SSH command succeeded (exit code `0`)
+
+- `echo "$(date): Successfully restarted NRPE on $HOST" >> "$LOGFILE"`
+  - Logs a success message with timestamp if the restart succeeded
+
+- `else`
+  - If the SSH command failed:
+
+  - `echo "$(date): FAILED to restart NRPE on $HOST" >> "$LOGFILE"`
+    - Logs a failure message with timestamp
+
+  - `exit 2`
+    - Exits with status code `2` to signal an error to Nagios
+
+**Purpose**
+
+This script serves as a Nagios **event handler** to:
+
+- Automatically restart the `nagios-nrpe-server` service on remote hosts
+- Log the outcome for auditing
+- Enable self-healing for NRPE service outages
+
 ***
 
 ### Challenges
