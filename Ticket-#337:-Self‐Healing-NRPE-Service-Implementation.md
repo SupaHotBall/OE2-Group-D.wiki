@@ -135,8 +135,13 @@ In order to validate this again, stop the nrpe service on any monitored node (in
 
 It only shows 2 critical states in total before the event handler kicks in to restart the service, so it doesn't show many critical errors in the UI before it's all green again
 
-The log can be checked 
+The log can be checked for timestamps which show that nagios-nrpe-server was successfully restarted again at 10:55pm, around 4 minutes after it was manually stopped 
 
+![image](https://github.com/user-attachments/assets/aa5bf4c0-154b-4bf7-80dd-a692b6e2c2e0)
+
+The result after shows that the states have been successfully switched from CRITICAL to OK
+
+![image](https://github.com/user-attachments/assets/357e19d4-27cc-4b9d-8f93-aec7320844c6)
 
 ***
 
