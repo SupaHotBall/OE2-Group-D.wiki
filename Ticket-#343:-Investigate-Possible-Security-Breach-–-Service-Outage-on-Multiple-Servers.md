@@ -63,7 +63,14 @@ lines 1-20/20 (END)
 ```
 ![image](https://github.com/user-attachments/assets/cd9c2c5c-f078-4b65-b8bb-462e0d9be275)
 
-We can see from the logs and the server status that it is failing to run mariadb
+We can see from the logs that it is failing to start the mariadb service due to a file permission error 
+
+```
+[Warning] Can't create test file '/var/lib/mysql/db-d.lower-test'
+[ERROR] Aborting
+```
+
+Fix 1: Ensure correct ownership of sudo chown -R mysql:mysql /var/lib/mysql
 
 
 ***
