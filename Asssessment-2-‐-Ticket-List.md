@@ -18,6 +18,6 @@ https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket:-%23332:-Puppet%E2%80%90M
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23337:-Self%E2%80%90Healing-NRPE-Service-Implementation
 
-# Ticket #343: Investigate Possible Security Breach – Service Outage on Multiple Servers
+## Ticket #343: Investigate Possible Security Breach – Service Outage on Multiple Servers - Navheen
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23343:-Investigate-Possible-Security-Breach-%E2%80%93-Service-Outage-on-Multiple-Servers
