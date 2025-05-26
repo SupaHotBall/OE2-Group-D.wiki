@@ -264,11 +264,11 @@ total 189284
 -rwxr-xr-x 1 mysql mysql  12582912 Apr  8 20:18 ibtmp1
 -rwxr-xr-x 1 mysql mysql         0 Mar 11 19:59 multi-master.info
 [group-d@Db ~]$
-````
+```
 
 The file ownership and permissions now look correct, and all the files mentioned in the error logs are now owned by mysql:mysql with the correct permissions. So restarting the mariadb service will be attempted again
 
-````
+```
 [group-d@Db ~]$ sudo systemctl status mariadb
 × mariadb.service - MariaDB 10.6.21 database server
      Loaded: loaded (/lib/systemd/system/mariadb.service; enabled; vendor preset: enabled)
