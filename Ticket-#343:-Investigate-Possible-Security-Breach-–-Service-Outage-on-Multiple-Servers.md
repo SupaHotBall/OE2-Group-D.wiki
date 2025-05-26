@@ -70,7 +70,94 @@ We can see from the logs that it is failing to start the mariadb service due to 
 [ERROR] Aborting
 ```
 
-Fix 1: Ensure correct ownership of sudo chown -R mysql:mysql /var/lib/mysql
+Fix Attempt 1: Ensure correct ownership of file system permissions
+
+`sudo chown -R mysql:mysql /var/lib/mysql`
+
+And then check with `sudo ls -ld /var/lib/mysql`
+
+The file system has the correct permissions so we can `sudo systemctl restart mariadb` and check if it runs
+
+Nothing changes and the restart of mariadb still fails with the error:
+
+```
+[group-d@Db ~]$ sudo systemctl restart mariadb
+Job for mariadb.service failed because the control process exited with error code.
+See "systemctl status mariadb.service" and "journalctl -xeu mariadb.service" for details.
+```
+
+We check `sudo journalctl -xeu mariadb.service` for more details
+
+```
+[group-d@Db ~]$ sudo journalctl -xeu mariadb.service
+Journal file /var/log/journal/8f502ed8541244db8ceb559eef1d08d6/user-1002.journal is truncated, ignoring file.
+░░ Subject: A start job for unit mariadb.service has begun execution
+░░ Defined-By: systemd
+░░ Support: http://www.ubuntu.com/support
+░░
+░░ A start job for unit mariadb.service has begun execution.
+░░
+░░ The job identifier is 1415454.
+May 25 20:18:02 db-d systemd[1]: mariadb.service: Main process exited, code=exited, status=1/FAILURE
+░░ Subject: Unit process exited
+░░ Defined-By: systemd
+░░ Support: http://www.ubuntu.com/support
+░░
+░░ An ExecStart= process belonging to unit mariadb.service has exited.
+░░
+░░ The process' exit code is 'exited' and its exit status is 1.
+May 25 20:18:02 db-d systemd[1]: mariadb.service: Failed with result 'exit-code'.
+░░ Subject: Unit failed
+░░ Defined-By: systemd
+░░ Support: http://www.ubuntu.com/support
+░░
+░░ The unit mariadb.service has entered the 'failed' state with result 'exit-code'.
+May 25 20:18:02 db-d systemd[1]: Failed to start MariaDB 10.6.21 database server.
+░░ Subject: A start job for unit mariadb.service has failed
+░░ Defined-By: systemd
+░░ Support: http://www.ubuntu.com/support
+░░
+░░ A start job for unit mariadb.service has finished with a failure.
+░░
+░░ The job identifier is 1415454 and the job result is failed.
+[group-d@Db ~]$ sudo ls -ld /var/lib/mysql
+drwxr-xr-x 6 mysql mysql 4096 May 25 20:18 /var/lib/mysql
+[group-d@Db ~]$ mount | grep '/var/lib/mysql'
+[group-d@Db ~]$ sudo systemctl restart mariadb
+Job for mariadb.service failed because the control process exited with error code.
+See "systemctl status mariadb.service" and "journalctl -xeu mariadb.service" for details.
+```
+
+This doesn't identify a specific problem but returns generic errors which aren't very helpful. However while checking how much free space the disk has a problem can be observed on the db-server. 
+
+```
+[group-d@Db ~]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   29G     0 100% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+tmpfs           783M   78M  705M  10% /run
+tmpfs           5.0M     0  5.0M   0% /run/lock
+efivarfs        128M  9.8K  128M   1% /sys/firmware/efi/efivars
+/dev/sda15      105M  6.1M   99M   6% /boot/efi
+/dev/sdb1       7.8G   28K  7.4G   1% /mnt
+tmpfs           392M  4.0K  392M   1% /run/user/1001
+[group-d@Db ~]$ df -i
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/root      3870720 123935 3746785    4% /
+tmpfs           500738      1  500737    1% /dev/shm
+tmpfs           819200    758  818442    1% /run
+tmpfs           500738      3  500735    1% /run/lock
+efivarfs             0      0       0     - /sys/firmware/efi/efivars
+/dev/sda15           0      0       0     - /boot/efi
+/dev/sdb1       524288     12  524276    1% /mnt
+tmpfs           100147     26  100121    1% /run/user/1001
+[group-d@Db ~]$ sudo mysqld --user=mysql
+[group-d@Db ~]$
+```
+
+This shows that the space on /dev/root is being 100% used, which could be a reason for why the mariadb service is failing to start. The same problem can be observed on the apps-d server
+
+![image](https://github.com/user-attachments/assets/b8be314d-710b-4ee1-88ce-61a01fa7f471)
 
 
 ***
