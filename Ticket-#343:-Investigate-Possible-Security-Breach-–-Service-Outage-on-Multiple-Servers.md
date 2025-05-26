@@ -351,9 +351,35 @@ d--------- 7 mysql mysql 4096 May 25 21:05 /var/lib/mysql
 [group-d@Db ~]$
 ```
 
-It has returned to a state where no one has permissions for the file
+It has returned to a state where no one has permissions for the file so there must be a script which is rewriting the permissions every time even though the permissions have already been changed manually. 
 
+The  sim_mariadb_attack.sh script is found in the usr/local/bin/tmp directory - the same directory where the diskbomb script was discovered. The script is removed
 
+![image](https://github.com/user-attachments/assets/a0e9f88e-d6c6-4d13-95a5-543f5b7d0f2a)
+
+Then the simmariadbattack service is located in /etc/systemd/system and disabled and removed too
+
+![image](https://github.com/user-attachments/assets/66e72ca9-f38e-4e44-8bfe-a69053d6e74e)
+
+After that, the daemon needs to be reloaded because the mariadbattack service was part of the system files
+
+`sudo systemctl daemon-reload`
+
+Restart the MariaDB service
+
+`sudo systemctl restart mariadb`
+
+Check the status
+
+`sudo systemctl status mariadb`
+
+![image](https://github.com/user-attachments/assets/b85e1131-8fbe-491d-b421-2cea1672efe8)
+
+The server has been up since the fix so MariaDB is up and running now. We can also connect to our OwnCloud web ui and login as normal
+
+After Fix (Nagios UI): 
+
+![image](https://github.com/user-attachments/assets/76673203-82b1-45ea-99c9-bb96cc0d94f3)
 
 Before Fix (Apache): 
 
@@ -365,6 +391,12 @@ After Fix (Apache):
 
 Before Fix (MariaDB):
 
+![image](https://github.com/user-attachments/assets/b022cb03-2b1c-482d-80d5-adf2eff46ada)
+
+After Fix (MariaDB):
+
+![image](https://github.com/user-attachments/assets/4acacc7b-4df3-4c5f-934b-984c8060c945)
+
 Before Fix (OwnCloud):
 
 ![image](https://github.com/user-attachments/assets/3ed140d0-2c09-4c1f-ae43-c6830c368f95)
@@ -373,12 +405,13 @@ After Fix (OwnCloud):
 
 ![image](https://github.com/user-attachments/assets/c152bcda-3fe8-4a69-a1ae-bffe093a6d53)
 
-
 ### Challenges
 
 ***
 
 ### External Resources
+
+N/A
 
 ***
 
