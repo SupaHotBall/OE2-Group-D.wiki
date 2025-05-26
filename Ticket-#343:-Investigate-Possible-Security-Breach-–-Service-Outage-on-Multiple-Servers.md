@@ -163,12 +163,34 @@ Upon further investigation, a malicious script was found in the /usr/local/bin/t
 
 ![image](https://github.com/user-attachments/assets/1c51f0bb-8f13-42a6-9252-dc01f8a588be)
 
-In order to resolve this issue, the diskbomb directory which the script creates was removed with `sudo rm -r diskbomb`. Once the directory was removed, the disk space went from 100% used to 15%
+In order to resolve this issue, the diskbomb directory which the script creates was removed with `sudo rm -r diskbomb` and the simdiskattack.service was disabled. After the fixes, disk space went from 100% used back down to 15%
 
 ![image](https://github.com/user-attachments/assets/e00dcc29-9641-4460-932d-836c98fe8b37)
 
+![image](https://github.com/user-attachments/assets/72d019d8-c15f-43b3-8acd-72e05edbf84b)
 
-***
+The same process was followed to free up the disk space on db-d
+
+```
+[group-d@Db ~]$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  3.9G   26G  14% /
+```
+
+The services were then restarted. Apache2 on apps-d and MariaDB on db-d. Apache2 server remained active and up while MariaDB remained active for less than minute before failing again. 
+
+
+Before Fix (Apache): 
+
+![image](https://github.com/user-attachments/assets/de6db3c2-6067-419d-9cc2-914cbae3736d)
+
+After Fix (Apache):
+
+![image](https://github.com/user-attachments/assets/15cfdd80-1a93-44df-8dad-087c783ba4b4)
+
+Before Fix (MariaDB):
+
+
 
 ### Challenges
 
