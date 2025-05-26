@@ -179,6 +179,181 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 The services were then restarted. Apache2 on apps-d and MariaDB on db-d. Apache2 server remained active and up while MariaDB remained active for less than minute before failing again. 
 
+Check the error log for MariaDB `sudo cat /var/log/mysql/error.log``
+
+The output was:
+
+```
+Version: '10.6.21-MariaDB-0ubuntu0.22.04.2'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  Ubuntu 22.04
+2025-04-08 20:19:32 31 [Warning] Access denied for user 'manager'@'mgmt-d'
+2025-04-08 20:19:50 33 [Warning] Access denied for user 'root'@'mgmt-d' (using password: NO)
+2025-04-08 20:20:02 34 [Warning] Access denied for user 'root'@'mgmt-d' (using password: NO)
+2025-04-08 20:22:28 35 [Warning] Access denied for user 'root'@'mgmt-d' (using password: YES)
+2025-04-08 20:22:54 36 [Warning] Access denied for user 'root'@'mgmt-d' (using password: NO)
+2025-05-04 20:28:53 7522 [Warning] Aborted connection 7522 to db: 'unconnected' user: 'unauthenticated' host: 'apps-d' (This connection closed normally without authentication)
+2025-05-04 20:30:55 7525 [Warning] Access denied for user 'owncloud'@'apps-d' (using password: YES)
+2025-05-12  5:41:44 13699 [Warning] Access denied for user 'root'@'mgmt-d' (using password: NO)
+2025-05-21  6:30:33 22046 [Warning] Aborted connection 22046 to db: 'owncloud' user: 'owncloud' host: 'apps-d' (Got an error reading communication packets)
+2025-05-21  6:30:35 22055 [Warning] Aborted connection 22055 to db: 'owncloud' user: 'owncloud' host: 'apps-d' (Got an error reading communication packets)
+2025-05-25 14:36:14 0 [Note] /usr/sbin/mariadbd (initiated by: unknown): Normal shutdown
+2025-05-25 14:36:14 0 [Note] InnoDB: FTS optimize thread exiting.
+2025-05-25 14:36:15 0 [Note] InnoDB: Starting shutdown...
+2025-05-25 14:36:15 0 [ERROR] InnoDB: Operating system error number 13 in a file operation.
+2025-05-25 14:36:15 0 [ERROR] InnoDB: The error means mariadbd does not have the access rights to the directory.
+2025-05-25 14:36:15 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+2025-05-25 14:36:15 0 [ERROR] InnoDB: Cannot open '/var/lib/mysql/ib_buffer_pool.incomplete' for writing: Permission denied
+2025-05-25 14:36:15 0 [ERROR] InnoDB: Operating system error number 13 in a file operation.
+2025-05-25 14:36:15 0 [ERROR] InnoDB: The error means mariadbd does not have the access rights to the directory.
+2025-05-25 14:36:15 0 [Note] InnoDB: Shutdown completed; log sequence number 3106543; transaction id 15694
+2025-05-25 14:36:15 0 [Note] /usr/sbin/mariadbd: Shutdown complete
+2025-05-25 20:17:11 0 [Note] Starting MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1 source revision 19644f6821d59ecca0f9b1f44fadb3b887061965 server_uid kgMdB4jyW3pktK6oQyqxQ/oJ+D4= as process 1561532
+2025-05-25 20:17:11 0 [Note] Using unique option prefix 'myisam-recover' is error-prone and can break in the future. Please use the full name 'myisam-recover-options' instead.
+2025-05-25 20:17:11 0 [ERROR] mariadbd: File '/var/lib/mysql/aria_log_control' not found (Errcode: 13 "Permission denied")
+2025-05-25 20:17:11 0 [ERROR] mariadbd: Got error 'Can't open file' when trying to use aria control file '/var/lib/mysql/aria_log_control'
+2025-05-25 20:17:11 0 [ERROR] Plugin 'Aria' registration as a STORAGE ENGINE failed.
+2025-05-25 20:17:11 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:17:11 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:17:11 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2025-05-25 20:17:11 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:17:11 0 [ERROR] Could not open mysql.plugin table: "Table 'mysql.plugin' doesn't exist". Some plugins may be not loaded
+2025-05-25 20:17:11 0 [ERROR] Failed to initialize plugins.
+2025-05-25 20:17:11 0 [ERROR] Aborting
+2025-05-25 20:18:02 0 [No2025-05-25 20:23:48 0 [Note] Starting MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1 source revision 19644f6821d59ecca0f9b1f44fadb3b887061965 server_uid kgMdB4jyW3pktK6oQyqxQ/oJ+D4= as process 1563368
+2025-05-25 20:23:48 0 [Note] Using unique option prefix 'myisam-recover' is error-prone and can break in the future. Please use the full name 'myisam-recover-options' instead.
+2025-05-25 20:23:48 0 [ERROR] mariadbd: File '/var/lib/mysql/aria_log_control' not found (Errcode: 13 "Permission denied")
+2025-05-25 20:23:48 0 [ERROR] mariadbd: Got error 'Can't open file' when trying to use aria control file '/var/lib/mysql/aria_log_control'
+2025-05-25 20:23:48 0 [ERROR] Plugin 'Aria' registration as a STORAGE ENGINE failed.
+2025-05-25 20:23:48 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:23:48 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:23:48 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2025-05-25 20:23:48 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:23:48 0 [ERROR] Could not open mysql.plugin table: "Table 'mysql.plugin' doesn't exist". Some plugins may be not loaded
+2025-05-25 20:23:48 0 [ERROR] Failed to initialize plugins.
+2025-05-25 20:23:48 0 [ERROR] Aborting
+2025-05-25 20:24:20 0 [Note] Starting MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1 source revision 19644f6821d59ecca0f9b1f44fadb3b887061965 server_uid kgMdB4jyW3pktK6oQyqxQ/oJ+D4= as process 1563470
+2025-05-25 20:24:20 0 [Note] Using unique option prefix 'myisam-recover' is error-prone and can break in the future. Please use the full name 'myisam-recover-options' instead.
+2025-05-25 20:24:20 0 [ERROR] mysqld: File '/var/lib/mysql/aria_log_control' not found (Errcode: 13 "Permission denied")
+2025-05-25 20:24:20 0 [ERROR] mysqld: Got error 'Can't open file' when trying to use aria control file '/var/lib/mysql/aria_log_control'
+2025-05-25 20:24:20 0 [ERROR] Plugin 'Aria' registration as a STORAGE ENGINE failed.
+2025-05-25 20:24:20 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:24:20 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:24:20 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2025-05-25 20:24:20 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:24:20 0 [ERROR] Could not open mysql.plugin table: "Table 'mysql.plugin' doesn't exist". Some plugins may be not loaded
+2025-05-25 20:24:20 0 [ERROR] Failed to initialize plugins.
+2025-05-25 20:24:20 0 [ERROR] Aborting
+[group-d@Db ~]$
+```
+
+These logs show that the permissions are still failing in /var/lib/mysql despite the permissions being changed earlier. This is strange but permissions will be changed again to ensure that the critical files have correct permissions on them
+
+```
+[group-d@Db ~]$ sudo chown -R mysql:mysql /var/lib/mysql
+[group-d@Db ~]$ sudo chmod -R 755 /var/lib/mysql
+[group-d@Db ~]$ ls -ld /var/lib/mysql
+drwxr-xr-x 6 mysql mysql 4096 May 25 20:25 /var/lib/mysql
+[group-d@Db ~]$ ls -l /var/lib/mysql | head -n 10
+total 189284
+-rwxr-xr-x 1 mysql mysql    827392 May 25 14:36 aria_log.00000001
+-rwxr-xr-x 1 mysql mysql        52 May 25 14:36 aria_log_control
+-rwxr-xr-x 1 mysql mysql     16384 May 20 00:21 ddl_recovery.log
+-rwxr-xr-x 1 mysql mysql         0 Apr  2 06:00 debian-10.6.flag
+-rwxr-xr-x 1 mysql mysql       910 Apr  8 20:18 ib_buffer_pool
+-rwxr-xr-x 1 mysql mysql 100663296 May 25 14:36 ib_logfile0
+-rwxr-xr-x 1 mysql mysql  79691776 May 25 14:36 ibdata1
+-rwxr-xr-x 1 mysql mysql  12582912 Apr  8 20:18 ibtmp1
+-rwxr-xr-x 1 mysql mysql         0 Mar 11 19:59 multi-master.info
+[group-d@Db ~]$
+````
+
+The file ownership and permissions now look correct, and all the files mentioned in the error logs are now owned by mysql:mysql with the correct permissions. So restarting the mariadb service will be attempted again
+
+````
+[group-d@Db ~]$ sudo systemctl status mariadb
+× mariadb.service - MariaDB 10.6.21 database server
+     Loaded: loaded (/lib/systemd/system/mariadb.service; enabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Sun 2025-05-25 20:26:19 UTC; 57s ago
+       Docs: man:mariadbd(8)
+             https://mariadb.com/kb/en/library/systemd/
+    Process: 1564434 ExecStartPre=/usr/bin/install -m 755 -o mysql -g root -d /var/run/mysqld (code=exited, status=0/SU>
+    Process: 1564435 ExecStartPre=/bin/sh -c systemctl unset-environment _WSREP_START_POSITION (code=exited, status=0/S>
+    Process: 1564437 ExecStartPre=/bin/sh -c [ ! -e /usr/bin/galera_recovery ] && VAR= ||   VAR=/usr/bin/galera_recove>
+    Process: 1564514 ExecStart=/usr/sbin/mariadbd $MYSQLD_OPTS $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION (code=exited,>
+   Main PID: 1564514 (code=exited, status=1/FAILURE)
+     Status: "MariaDB server is down"
+        CPU: 119ms
+
+May 25 20:26:19 db-d systemd[1]: Starting MariaDB 10.6.21 database server...
+May 25 20:26:19 db-d mariadbd[1564514]: 2025-05-25 20:26:19 0 [Warning] Can't create test file '/var/lib/mysql/db-d.low>
+May 25 20:26:19 db-d mariadbd[1564514]: [92B blob data]
+May 25 20:26:19 db-d mariadbd[1564514]: 2025-05-25 20:26:19 0 [ERROR] Aborting
+May 25 20:26:19 db-d systemd[1]: mariadb.service: Main process exited, code=exited, status=1/FAILURE
+May 25 20:26:19 db-d systemd[1]: mariadb.service: Failed with result 'exit-code'.
+May 25 20:26:19 db-d systemd[1]: Failed to start MariaDB 10.6.21 database server.
+[group-d@Db ~]$ sudo tail -n 50 /var/log/mysql/error.log
+2025-05-25 20:25:03 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:25:03 0 [ERROR] Could not open mysql.plugin table: "Table 'mysql.plugin' doesn't exist". Some plugins may be not loaded
+2025-05-25 20:25:03 0 [ERROR] Failed to initialize plugins.
+2025-05-25 20:25:03 0 [ERROR] Aborting
+2025-05-25 20:25:07 0 [Note] Starting MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1 source revision 19644f6821d59ecca0f9b1f44fadb3b887061965 server_uid kgMdB4jyW3pktK6oQyqxQ/oJ+D4= as process 1564017
+2025-05-25 20:25:07 0 [Note] Using unique option prefix 'myisam-recover' is error-prone and can break in the future. Please use the full name 'myisam-recover-options' instead.
+2025-05-25 20:25:07 0 [ERROR] mariadbd: File '/var/lib/mysql/aria_log_control' not found (Errcode: 13 "Permission denied")
+2025-05-25 20:25:07 0 [ERROR] mariadbd: Got error 'Can't open file' when trying to use aria control file '/var/lib/mysql/aria_log_control'
+2025-05-25 20:25:07 0 [ERROR] Plugin 'Aria' registration as a STORAGE ENGINE failed.
+2025-05-25 20:25:07 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:25:07 0 [ERROR] InnoDB: The data file './ibdata1' must be writable
+2025-05-25 20:25:07 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2025-05-25 20:25:07 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:25:07 0 [ERROR] Could not open mysql.plugin table: "Table 'mysql.plugin' doesn't exist". Some plugins may be not loaded
+2025-05-25 20:25:07 0 [ERROR] Failed to initialize plugins.
+2025-05-25 20:25:07 0 [ERROR] Aborting
+2025-05-25 20:25:48 0 [Note] Starting MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1 source revision 19644f6821d59ecca0f9b1f44fadb3b887061965 server_uid kgMdB4jyW3pktK6oQyqxQ/oJ+D4= as process 1564250
+2025-05-25 20:25:48 0 [Note] Using unique option prefix 'myisam-recover' is error-prone and can break in the future. Please use the full name 'myisam-recover-options' instead.
+2025-05-25 20:25:48 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2025-05-25 20:25:48 0 [Note] InnoDB: Using transactional memory
+2025-05-25 20:25:48 0 [Note] InnoDB: Number of pools: 1
+2025-05-25 20:25:48 0 [Note] InnoDB: Using crc32 + pclmulqdq instructions
+2025-05-25 20:25:48 0 [Note] InnoDB: Using liburing
+2025-05-25 20:25:48 0 [Note] InnoDB: Initializing buffer pool, total size = 134217728, chunk size = 134217728
+2025-05-25 20:25:48 0 [Note] InnoDB: Completed initialization of buffer pool
+2025-05-25 20:25:48 0 [Note] InnoDB: 128 rollback segments are active.
+2025-05-25 20:25:48 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+2025-05-25 20:25:48 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2025-05-25 20:25:48 0 [Note] InnoDB: Setting file './ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2025-05-25 20:25:48 0 [Note] InnoDB: File './ibtmp1' size is now 12 MB.
+2025-05-25 20:25:48 0 [Note] InnoDB: 10.6.22 started; log sequence number 3106543; transaction id 15606
+2025-05-25 20:25:48 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-05-25 20:25:48 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2025-05-25 20:25:48 0 [Note] InnoDB: Buffer pool(s) load completed at 250525 20:25:48
+2025-05-25 20:25:48 0 [Warning] You need to use --log-bin to make --expire-logs-days or --binlog-expire-logs-seconds work.
+2025-05-25 20:25:48 0 [Note] Server socket created on IP: '0.0.0.0'.
+2025-05-25 20:25:48 0 [Note] /usr/sbin/mariadbd: ready for connections.
+Version: '10.6.22-MariaDB-0ubuntu0.22.04.1'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  Ubuntu 22.04
+2025-05-25 20:26:15 31 [Warning] Access denied for user 'root'@'localhost'
+2025-05-25 20:26:18 0 [Note] /usr/sbin/mariadbd (initiated by: unknown): Normal shutdown
+2025-05-25 20:26:18 0 [Note] InnoDB: FTS optimize thread exiting.
+2025-05-25 20:26:19 0 [Note] InnoDB: Starting shutdown...
+2025-05-25 20:26:19 0 [ERROR] InnoDB: Operating system error number 13 in a file operation.
+2025-05-25 20:26:19 0 [ERROR] InnoDB: The error means mariadbd does not have the access rights to the directory.
+2025-05-25 20:26:19 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+2025-05-25 20:26:19 0 [ERROR] InnoDB: Cannot open '/var/lib/mysql/ib_buffer_pool.incomplete' for writing: Permission denied
+2025-05-25 20:26:19 0 [ERROR] InnoDB: Operating system error number 13 in a file operation.
+2025-05-25 20:26:19 0 [ERROR] InnoDB: The error means mariadbd does not have the access rights to the directory.
+2025-05-25 20:26:19 0 [Note] InnoDB: Shutdown completed; log sequence number 3106555; transaction id 15607
+2025-05-25 20:26:19 0 [Note]
+```
+
+The MariaDB service has failed again, the error logs showing the exact same permission writing issues. At this point it is pretty clear that there is another malicious script or service running because the file permissions have changed despite them being changed manually. To confirm this, we can check the file permissions for /var/lib/mysql
+
+```
+[group-d@Db ~]$ ls -ld /var/lib/mysql
+d--------- 7 mysql mysql 4096 May 25 21:05 /var/lib/mysql
+[group-d@Db ~]$
+```
+
+It has returned to a state where no one has permissions for the file
+
+
 
 Before Fix (Apache): 
 
@@ -190,6 +365,13 @@ After Fix (Apache):
 
 Before Fix (MariaDB):
 
+Before Fix (OwnCloud):
+
+![image](https://github.com/user-attachments/assets/3ed140d0-2c09-4c1f-ae43-c6830c368f95)
+
+After Fix (OwnCloud):
+
+![image](https://github.com/user-attachments/assets/c152bcda-3fe8-4a69-a1ae-bffe093a6d53)
 
 
 ### Challenges
