@@ -407,6 +407,16 @@ After Fix (OwnCloud):
 
 ### Challenges
 
+### Challenges
+
+- **Misleading File Permissions**: Although `chown` and `chmod` were applied correctly to `/var/lib/mysql`, MariaDB still failed due to permissions silently reverting. This initially suggested a deeper system issue or persistent misconfiguration
+
+- **Undetected Malicious Services**: The `sim_mariadb_attack` and `sim_disk_attack` required thorough manual inspection of `/usr/local/bin/tmp/` and `/etc/systemd/system/` to identify and remove
+
+- **False Sense of Recovery**: MariaDB would sometimes start and run for up to a minute before crashing again. This created the illusion that the issue was resolved, leading to delays in identifying root causes
+
+- **Monitoring Blind Spots**: Nagios showed the database and web services as UP even when OwnCloud was unreachable. This led to a false positive state until manual checks revealed the truth. This gap delayed incident detection
+
 ***
 
 ### External Resources
