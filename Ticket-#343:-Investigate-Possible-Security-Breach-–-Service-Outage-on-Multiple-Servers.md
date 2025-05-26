@@ -159,6 +159,14 @@ This shows that the space on /dev/root is being 100% used, which could be a reas
 
 ![image](https://github.com/user-attachments/assets/b8be314d-710b-4ee1-88ce-61a01fa7f471)
 
+Upon further investigation, a malicious script was found in the /usr/local/bin/tmp/ directory which was running code which would fill up the disk space until it was full. This script was also found in the db-d server
+
+![image](https://github.com/user-attachments/assets/1c51f0bb-8f13-42a6-9252-dc01f8a588be)
+
+In order to resolve this issue, the diskbomb directory which the script creates was removed with `sudo rm -r diskbomb`. Once the directory was removed, the disk space went from 100% used to 15%
+
+![image](https://github.com/user-attachments/assets/e00dcc29-9641-4460-932d-836c98fe8b37)
+
 
 ***
 
