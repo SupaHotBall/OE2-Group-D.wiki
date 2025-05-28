@@ -68,17 +68,28 @@ and seek clarification as needed.
 
 ### Steps Taken
 
-**Step 1: Create Puppet Module Structure**
+**Step 1: Create system_hardening Module**
 
-- File: system_hardening
+- File: /etc/puppetlabs/code/modules/system_hardening/
 
 ```bash
 sudo mkdir -p /etc/puppetlabs/code/modules/system_hardening/{manifests,files,templates}
 ```
+**Create the following structure:**
+```bash
+system_hardening/
+├── manifests/
+│   ├── init.pp
+│   ├── update.pp
+│   ├── autoupdate.pp
+│   ├── ssh_hardening.pp
+│   ├── fail2ban.pp
+│   └── log_monitor.pp
+├── templates/
+└── files/
+```
 
-**This sets up a reusable module where we’ll put all system updates, SSH hardening, Fail2Ban setup, and monitoring rules.**
-
-**Step 2: Apply System-Wide Package Updates via Puppet**
+**Step 2: System Update Script via Puppe**
 
 - File: manifests/update.pp
 
@@ -91,8 +102,8 @@ class system_hardening::update {
   }
 }
 ```
-
 **Updates all installed packages on the system unless there’s nothing left to upgrade.**
+
 
 **Step 3: Enable Automatic Security Updates**
 
@@ -115,8 +126,8 @@ class system_hardening::autoupdate {
   }
 }
 ```
-
 **Makes the system auto-install security patches every day.**
+
 
 **Step 4: Harden SSH Configuration**
 
@@ -149,13 +160,13 @@ class system_hardening::ssh_hardening {
   }
 }
 ```
-
 **Makes SSH safer by:**
 - Disabling root login
 - Setting login timeout
 - Limiting incorrect password attempts
 
-**Step 5: Install and Configure Fail2Ban**
+
+**Step 5: Fail2Ban Installation and Activation**
 
 - File: manifests/fail2ban.pp
 
@@ -184,23 +195,129 @@ bantime = 1800
   }
 }
 ```
-
 **Protects SSH from brute-force attacks:**
 - Bans IPs with 4 failed attempts
 - Ban lasts 30 minutes
 - Checks log every 15 minutes
 
 
+**Step 6: Create Custom NRPE Script**
+
+- File: manifests/log_monitor.pp
+
+```bash
+class system_hardening::log_monitor {
+  file { '/usr/lib/nagios/plugins/check_auth_logs.sh':
+    ensure => file,
+    mode   => '0755',
+    owner  => 'root',
+    group  => 'root',
+    source => 'puppet:///modules/system_hardening/check_auth_logs.sh',
+  }
+
+  service { 'nagios-nrpe-server':
+    ensure => running,
+    enable => true,
+    subscribe => File['/usr/lib/nagios/plugins/check_auth_logs.sh'],
+  }
+}
+
+```
+**Script in check_auth_logs.sh**
+
+- File: files/check_auth_logs.sh
+
+```bash
+#!/bin/bash
+count=$(grep "Failed password" /var/log/auth.log | grep "$(date --date='5 min ago' '+%b %e %H')" | wc -l)
+
+if [ "$count" -ge 5 ]; then
+  echo "CRITICAL: $count failed SSH login attempts in the last 5 minutes."
+  exit 2
+elif [ "$count" -ge 1 ]; then
+  echo "WARNING: $count failed SSH login attempts in the last 5 minutes."
+  exit 1
+else
+  echo "OK: No recent failed SSH logins."
+  exit 0
+fi
+```
+**Make it executable:**
+```bash
+sudo chmod +x /usr/lib/nagios/plugins/check_auth_logs.sh
+```
+
+
+**Step 7: site.pp Configuration**
+
+- File: /etc/puppetlabs/code/environments/production/manifests/site.pp
+
+```bash
+include system_hardening::update
+include system_hardening::autoupdate
+include system_hardening::ssh_hardening
+include system_hardening::fail2ban
+include system_hardening::log_monitor
+```
+**Repeat with the same includes for all nodes (backup-d, db-d, mgmt-d).**
+
+
+**Step 8: Nagios Service Configuration**
+
+- File: /etc/nagios4/conf.d/ppt_services.cfg
+
+```bash
+define service {
+  use                 generic-service
+  hostgroup_name      hardened-servers
+  service_description SSH Log Failure Monitoring
+  check_command       check_nrpe!check_auth_logs
+  max_check_attempts  3
+  retry_interval      1
+  check_interval      5
+  notification_interval 30
+  notification_period  24x7
+  notification_options w,u,c,r
+  contact_groups      slackgroup
+}
+```
+
+**Expected Output:**
+- In Nagios4 Web UI:
+ - Status: OK if no issues
+ - Status: WARNING or CRITICAL if login attempts detected
+
+![image](https://github.com/user-attachments/assets/e5b7b37c-c87b-43c7-90f6-d34f1d013fb2)
+
+
+**In Slack:**
+- You will receive alerts from notify-service-by-slack when login attempts exceed threshold
+
+![image](https://github.com/user-attachments/assets/7ae26f71-05c2-4a23-bfbd-0ab9a10c27f2)
+
+**Manual NRPE test from mgmt:**
+```bash
+/usr/lib/nagios/plugins/check_nrpe -H 10.2.0.X -c check_auth_logs
+```
+**Should return:**
+```bash
+OK: No recent failed SSH logins.
+```
+
+![image](https://github.com/user-attachments/assets/01b31503-c848-466e-acd2-19c33c21b5e8)
+
+
+
 ***
 
 ### Challenges
-
+N/A
 ***
 
 ### External Resources
-
+N/A
 ***
 
 ### Ticket Reference 
-
+https://rt.dataraster.com/Ticket/Display.html?id=349&results=83682c3850cef8b99f6e1f769d0e56ee
 ***
