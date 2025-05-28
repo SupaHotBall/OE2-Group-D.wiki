@@ -89,7 +89,7 @@ system_hardening/
 └── files/
 ```
 
-**Step 2: System Update Script via Puppe**
+**Step 2: System Update Script via Puppet**
 
 - File: manifests/update.pp
 
@@ -259,6 +259,9 @@ include system_hardening::ssh_hardening
 include system_hardening::fail2ban
 include system_hardening::log_monitor
 ```
+
+![image](https://github.com/user-attachments/assets/0f03c94e-6d04-4c6b-9f1e-8bcad657bd12)
+
 **Repeat with the same includes for all nodes (backup-d, db-d, mgmt-d).**
 
 
