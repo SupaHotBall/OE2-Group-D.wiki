@@ -22,6 +22,6 @@ https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23337:-Self%E2%80%90Heal
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23343:-Investigate-Possible-Security-Breach-%E2%80%93-Service-Outage-on-Multiple-Servers
 
-
+Ticket #349: System Hardening & Patch Management Implementation
 
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23349:-System-Hardening-&-Patch-Management-Implementation
