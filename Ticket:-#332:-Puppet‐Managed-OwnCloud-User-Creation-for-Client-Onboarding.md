@@ -252,7 +252,31 @@ sudo cat /tmp/user_list.csv
 - Navigate to Users
 - Verify all `ocuser01` to `ocuser20` exist
 
-![image](https://github.com/user-attachments/assets/70fe38f3-9d40-4d83-93d4-94b407755336)
+```bash
+username,password
+ocuser01,Lj61SHayztac
+ocuser02,cvLUD7VEyP9U
+ocuser03,fGKnuTCpB70F
+ocuser04,u4EWPXoT5XL9
+ocuser05,QCcrPUL6xa4c
+ocuser06,gPNmP5koliri
+ocuser07,cK540pLGhnCc
+ocuser08,RiRe6TipxNM2
+ocuser09,ASLuX8n2XNuG
+ocuser10,DLr6FuYFbRDz
+ocuser11,pOSjUsnJj0aG
+ocuser12,kU7UIcZdaVv3
+ocuser13,ujyZEIyTJPqv
+ocuser14,ByXIzIGStFij
+ocuser15,Lc4xN9K1iS2d
+ocuser16,D4k2MATF3rI2
+ocuser17,TF5mYjSCkQeF
+ocuser18,saKZBeTjCWgo
+ocuser19,ZnhKayN3UV8c
+ocuser20,q6v5oFE3fPL2
+```
+
+![image](https://github.com/user-attachments/assets/523ad2e9-b4df-4ec7-9890-9ebb74f133ab)
 
 **Step 11: Test ocuser20 Login**
 
