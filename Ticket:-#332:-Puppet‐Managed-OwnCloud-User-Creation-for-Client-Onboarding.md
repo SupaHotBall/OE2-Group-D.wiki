@@ -290,10 +290,12 @@ sudo grep ocuser20 /tmp/user_list.csv
 
 **Login at http://<your-owncloud-ip> with:**
 - Username: ocuser20
-- Password: sVcNsLTApwoB
+- Password: Rushhour
 - You should be forced to change the password and then see their dashboard.
 
 ![image](https://github.com/user-attachments/assets/b1769bcc-915f-4960-a0ca-6207164df03d)
+
+![image](https://github.com/user-attachments/assets/091d7598-372b-488f-a4cf-7a3e812199b0)
 
 ![image](https://github.com/user-attachments/assets/6fa48a65-8d2a-43ef-b929-0f26321499fa)
 
