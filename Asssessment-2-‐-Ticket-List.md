@@ -27,3 +27,5 @@ https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23343:-Investigate-Possi
 https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23349:-System-Hardening-&-Patch-Management-Implementation
 
 ## Ticket #355: Data Recovery & Password Reset for Ocusers 01 & 03
+
+https://github.com/SupaHotBall/OE2-Group-D/wiki/Ticket-%23355:-Data-Recovery-&-Password-Reset-for-Ocusers-01-&-03
